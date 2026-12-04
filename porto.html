@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALEXANDER VANCE — Academic & Creative Portfolio (2026–2027)</title>
+  <meta name="description" content="Personal academic and creative portfolio exploring science, aerospace engineering, mathematics, and computational design.">
+  <meta property="og:title" content="ALEXANDER VANCE — Academic & Creative Portfolio">
+  <meta property="og:description" content="An independent student exploring science, engineering, technology and the world of creative possibilities.">
+  <meta property="og:type" content="website">
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Crect x='24' y='24' width='16' height='16' fill='%23FF315A'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Inter, Space Grotesk, DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       SWISS EDITORIAL DESIGN SYSTEM & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-main: #080808;
+      --bg-secondary: #111111;
+      --bg-tertiary: #1B1B1B;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A0A0A0;
+      --text-muted: #696969;
+      --border-color: #303030;
+      --bg-light: #F2F2F0;
+      --text-light: #111111;
+      --accent-red: #FF315A;
+      --accent-blue: #557BFF;
+      --accent-green: #BDE8D2;
+      --font-primary: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      --font-secondary: 'Space Grotesk', 'DM Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Typography Utility Scales with Fluid Clamp */
+    .font-display {
+      font-family: var(--font-primary);
+      letter-spacing: -0.045em;
+      line-height: 0.92;
+    }
+
+    .font-mono-editorial {
+      font-family: var(--font-secondary);
+      letter-spacing: 0.14em;
+    }
+
+    .hero-headline {
+      font-size: clamp(3.1rem, 8.8vw, 8.5rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .section-headline {
+      font-size: clamp(2.5rem, 6.2vw, 6.25rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .project-title-display {
+      font-size: clamp(1.65rem, 3vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    /* Subtle Hero Ambient Motion */
+    @keyframes subtleZoom {
+      0% { transform: scale(1.02); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1.02); }
+    }
+
+    .hero-bg-animate {
+      animation: subtleZoom 28s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-animate {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Scroll Reveal Transitions */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Architectural Hairline Borders */
+    .editorial-border {
+      border-color: var(--border-color);
+    }
+
+    .editorial-red-divider {
+      height: 2px;
+      background-color: var(--accent-red);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #303030;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-red);
+    }
+
+    /* Focus Accessibility */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent-red);
+      outline-offset: 2px;
+    }
+
+    /* Project Card Image Hover */
+    .project-card-media img {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    }
+    .project-card:hover .project-card-media img {
+      transform: scale(1.04);
+    }
+
+    /* Navigation Blur Scrolled State */
+    .nav-scrolled {
+      background-color: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#FF315A] selection:text-white">
+
+  <!-- ========================================================================
+       GLOBAL TOAST / NOTIFICATION BANNER
+       ======================================================================== -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ========================================================================
+       CONFIRMATION DIALOG MODAL (Replaces window.confirm)
+       ======================================================================== -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-[#111111] border border-[#303030] max-w-md w-full p-6 sm:p-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-2 h-2 bg-[#FF315A] inline-block"></span>
+        <span class="text-[11px] font-mono-editorial uppercase text-[#A0A0A0]">System Confirmation</span>
+      </div>
+      <h3 id="confirm-modal-title" class="text-xl font-bold text-white mb-2">Confirm Action</h3>
+      <p id="confirm-modal-message" class="text-sm text-[#A0A0A0] leading-relaxed mb-6">Are you sure you want to proceed?</p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="confirm-modal-cancel" type="button" class="px-4 py-2.5 text-xs uppercase tracking-widest border border-[#303030] text-[#A0A0A0] hover:text-white hover:border-white transition-colors">Cancel</button>
+        <button id="confirm-modal-ok" type="button" class="px-5 py-2.5 text-xs uppercase tracking-widest bg-[#FF315A] text-white font-semibold hover:opacity-90 transition-opacity">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PUBLIC PORTFOLIO VIEW
+       ======================================================================== -->
+  <div id="public-app" class="min-h-screen flex flex-col">
+
+    <!-- A. STICKY MINIMALIST NAVIGATION -->
+    <header id="public-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+        <!-- Left: Student Name & Availability Dot -->
+        <div class="flex items-center gap-4">
+          <a href="#top" id="nav-brand-name" class="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-white hover:text-[#FF315A] transition-colors">
+            ALEXANDER VANCE
+          </a>
+          <div class="hidden md:flex items-center gap-2 pl-4 border-l border-[#303030]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#BDE8D2] animate-pulse"></span>
+            <span id="nav-availability-text" class="text-[10px] font-mono-editorial uppercase text-[#A0A0A0]">2026–2027 COHORT</span>
+          </div>
+        </div>
+
+        <!-- Center: Active Section Indicator -->
+        <div class="hidden lg:flex items-center gap-2 text-[11px] font-mono-editorial uppercase text-[#A0A0A0]">
+          <span class="text-[#FF315A]">/</span>
+          <span id="nav-active-section">INDEX — OVERVIEW</span>
+        </div>
+
+        <!-- Right: Primary Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+          <a href="#about" id="nav-link-about" class="text-[11px] font-mono-editorial uppercase text-white/80 hover:text-white transition-colors">ABOUT</a>
+          <a href="#work" id="nav-link-work" class="text-[11px] font-mono-editorial uppercase text-white/80 hover:text-white transition-colors">WORK</a>
+          <a href="#academic" id="nav-link-academic" class="text-[11px] font-mono-editorial uppercase text-white/80 hover:text-white transition-colors">ACADEMIC</a>
+          <a href="#contact" id="nav-link-contact" class="px-4 py-2 border border-white/25 text-[11px] font-mono-editorial uppercase text-white hover:bg-white hover:text-[#080808] transition-all">CONTACT</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 text-white border border-[#303030] hover:border-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="mobile-menu-icon" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-menu-drawer" class="hidden md:hidden bg-[#080808] border-b border-[#303030] px-5 py-6">
+        <div class="flex flex-col space-y-4">
+          <a href="#about" class="mobile-nav-link text-sm font-mono-editorial uppercase text-white py-2 border-b border-[#1B1B1B]">01 / ABOUT</a>
+          <a href="#work" class="mobile-nav-link text-sm font-mono-editorial uppercase text-white py-2 border-b border-[#1B1B1B]">02 / WORK</a>
+          <a href="#academic" class="mobile-nav-link text-sm font-mono-editorial uppercase text-white py-2 border-b border-[#1B1B1B]">03 / ACADEMIC</a>
+          <a href="#research" class="mobile-nav-link text-sm font-mono-editorial uppercase text-white py-2 border-b border-[#1B1B1B]">04 / RESEARCH</a>
+          <a href="#contact" class="mobile-nav-link text-sm font-mono-editorial uppercase text-[#FF315A] py-2">05 / CONTACT</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="top" class="flex-grow">
+
+      <!-- ====================================================================
+           B. CINEMATIC HERO SECTION (Reference 01 Inspired)
+           ==================================================================== -->
+      <section id="hero" class="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#080808] border-b border-[#303030]">
+        <!-- Background Image + Cinematic Dark Overlay -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+          <img id="hero-bg-image"
+               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80"
+               onerror="this.src='https://placehold.co/1920x1080/080808/303030?text=ACADEMIC+PORTFOLIO'"
+               alt="Cinematic atmospheric background"
+               class="w-full h-full object-cover object-center opacity-45 hero-bg-animate filter grayscale contrast-125">
+          <div class="absolute inset-0 bg-gradient-to-b from-[#080808]/80 via-[#080808]/65 to-[#080808]"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#080808_95%)]"></div>
+        </div>
+
+        <!-- Top Spacer for Fixed Header -->
+        <div class="h-20"></div>
+
+        <!-- Center Editorial Hero Typography -->
+        <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 py-16 sm:py-24 flex flex-col items-center text-center">
+          <div class="inline-flex items-center gap-3 mb-6 sm:mb-8">
+            <span class="w-2 h-2 bg-[#FF315A]"></span>
+            <p id="hero-top-label" class="text-[11px] sm:text-xs font-mono-editorial uppercase text-[#A0A0A0]">
+              PERSONAL PORTFOLIO / 2026–2027
+            </p>
+          </div>
+
+          <h1 id="hero-headline" class="hero-headline text-white max-w-6xl mx-auto mb-6 sm:mb-8">
+            CURIOUS MIND.<br>BUILT TO CREATE.
+          </h1>
+
+          <p id="hero-subtitle" class="text-sm sm:text-base md:text-lg text-[#A0A0A0] max-w-xl mx-auto font-normal leading-relaxed mb-10 sm:mb-12">
+            An independent student exploring science, engineering, technology and the world of creative possibilities.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <a href="#work" class="w-full sm:w-auto px-8 py-4 bg-white text-[#080808] text-xs font-bold tracking-[0.16em] uppercase hover:bg-[#FF315A] hover:text-white transition-colors">
+              EXPLORE MY WORK
+            </a>
+            <a href="#about" class="w-full sm:w-auto px-8 py-4 border border-[#303030] bg-[#080808]/60 backdrop-blur-sm text-white text-xs font-bold tracking-[0.16em] uppercase hover:border-white transition-colors">
+              ABOUT ME
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Metadata Bar -->
+        <div class="relative z-10 border-t border-[#303030]/80 bg-[#080808]/70 backdrop-blur-sm">
+          <div class="max-w-[1440px] mx-auto px-5 sm:px-10 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono-editorial uppercase text-[#A0A0A0]">
+            <div class="flex items-center gap-2">
+              <span class="text-[#696969]">LOC:</span>
+              <span id="hero-location" class="text-white">ZURICH / LONDON</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2">
+              <span class="text-[#696969]">STATUS:</span>
+              <span id="hero-level" class="text-white">PRE-UNIVERSITY CANDIDATE — STEM &amp; DESIGN</span>
+            </div>
+            <a href="#about" class="flex items-center gap-2 text-white hover:text-[#FF315A] transition-colors">
+              <span>SCROLL TO EXPLORE</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           C. INTRODUCTION / ABOUT ME ("BEHIND THE WORK.")
+           ==================================================================== -->
+      <section id="about" class="py-24 sm:py-32 border-b border-[#303030] bg-[#080808]">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 mb-14 border-b border-[#303030] reveal-on-scroll">
+            <div>
+              <span class="text-[11px] font-mono-editorial uppercase text-[#FF315A] block mb-3">01 / PROFILE &amp; PHILOSOPHY</span>
+              <h2 class="section-headline text-white">BEHIND THE<br>WORK.</h2>
+            </div>
+            <p class="text-xs font-mono-editorial uppercase text-[#A0A0A0] mt-4 md:mt-0 max-w-xs">
+              ACADEMIC INQUIRY MEETS ARCHITECTURAL SYSTEMS DESIGN.
+            </p>
+          </div>
+
+          <!-- Two-Column Editorial Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left Column: Structured Metadata & Biography -->
+            <div class="lg:col-span-7 flex flex-col justify-between reveal-on-scroll">
+              <!-- Structured Metadata Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#303030] mb-10">
+                <div class="p-5 border-r border-b border-[#303030] bg-[#111111]">
+                  <span class="block text-[10px] font-mono-editorial uppercase text-[#696969] mb-1">NAME</span>
+                  <span id="about-name" class="text-sm sm:text-base font-semibold text-white">Alexander Vance</span>
+                </div>
+                <div class="p-5 border-r border-b border-[#303030] bg-[#111111]">
+                  <span class="block text-[10px] font-mono-editorial uppercase text-[#696969] mb-1">LOCATION</span>
+                  <span id="about-location" class="text-sm sm:text-base font-semibold text-white">Zurich, Switzerland</span>
+                </div>
+                <div class="p-5 border-r border-b border-[#303030] bg-[#111111]">
+                  <span class="block text-[10px] font-mono-editorial uppercase text-[#696969] mb-1">EDUCATION</span>
+                  <span id="about-education" class="text-sm sm:text-base font-semibold text-white">International Baccalaureate Academy</span>
+                </div>
+                <div class="p-5 border-r border-b border-[#303030] bg-[#111111]">
+                  <span class="block text-[10px] font-mono-editorial uppercase text-[#696969] mb-1">ACADEMIC LEVEL</span>
+                  <span id="about-level" class="text-sm sm:text-base font-semibold text-white">Year 12 / Grade 11 (2026–2027)</span>
+                </div>
+                <div class="p-5 border-r border-b border-[#303030] bg-[#111111] sm:col-span-2">
+                  <span class="block text-[10px] font-mono-editorial uppercase text-[#696969] mb-1">INTERESTS</span>
+                  <span id="about-interests" class="text-sm font-mono-editorial uppercase text-[#BDE8D2]">Science / Mathematics / Engineering / Technology / Design</span>
+                </div>
+              </div>
+
+              <!-- Editorial Biography Copy -->
+              <div class="space-y-6">
+                <p id="about-lead" class="text-xl sm:text-2xl font-medium text-white leading-snug tracking-tight">
+                  Driven by first-principles thinking, I bridge theoretical physics and computational engineering with disciplined visual communication.
+                </p>
+                <div id="about-biography" class="text-sm sm:text-base text-[#A0A0A0] leading-relaxed space-y-4 whitespace-pre-line">
+                  As a university-bound student, my academic focus centers on understanding how complex physical and digital systems behave under real-world constraints. Whether modeling aerodynamic lift profiles, investigating biochemical reaction kinetics, or architecting clean software tools, I approach every problem with rigorous empirical curiosity.
+
+                  Beyond formal coursework, I document experiments, build computational prototypes, and treat scientific reporting with the clarity of an editorial studio.
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Architectural Portrait Frame -->
+            <div class="lg:col-span-5 reveal-on-scroll">
+              <div class="relative border border-[#303030] bg-[#111111] p-3">
+                <div class="aspect-[4/5] w-full overflow-hidden bg-[#1B1B1B] relative">
+                  <img id="about-photo"
+                       src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80"
+                       onerror="this.src='https://placehold.co/800x1000/111111/A0A0A0?text=STUDENT+PORTRAIT'"
+                       alt="Student portrait photograph"
+                       class="w-full h-full object-cover grayscale contrast-115 hover:grayscale-0 transition-all duration-700">
+                  <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent flex items-center justify-between">
+                    <span class="text-[10px] font-mono-editorial uppercase text-white">FIG 01. CANDIDATE PORTRAIT</span>
+                    <span class="w-2 h-2 bg-[#FF315A]"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           D. ACADEMIC JOURNEY ("THE ACADEMIC JOURNEY.")
+           ==================================================================== -->
+      <section id="academic" class="py-24 sm:py-32 border-b border-[#303030] bg-[#111111]">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 mb-14 border-b border-[#303030] reveal-on-scroll">
+            <div>
+              <span class="text-[11px] font-mono-editorial uppercase text-[#557BFF] block mb-3">02 / EDUCATIONAL CHRONOLOGY</span>
+              <h2 class="section-headline text-white">THE ACADEMIC<br>JOURNEY.</h2>
+            </div>
+            <p class="text-xs font-mono-editorial uppercase text-[#A0A0A0] mt-4 md:mt-0">
+              STRUCTURED PROGRESSION &amp; UNIVERSITY PREPARATION
+            </p>
+          </div>
+
+          <!-- Dynamic Academic Timeline Container -->
+          <div id="academic-timeline-list" class="divide-y divide-[#303030] border-t border-b border-[#303030]">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           E. PROJECTS / SELECTED WORKS ("SELECTED WORKS." — Reference 02 Editorial Grid)
+           ==================================================================== -->
+      <section id="work" class="py-24 sm:py-32 border-b border-[#303030] bg-[#080808]">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <!-- Section Header + Category Filter -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-8 mb-8 border-b-2 border-[#FF315A] reveal-on-scroll">
+            <div>
+              <span class="text-[11px] font-mono-editorial uppercase text-[#FF315A] block mb-3">03 / CURATED ARCHIVE</span>
+              <h2 class="section-headline text-white">SELECTED<br>WORKS.</h2>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div id="project-filter-bar" class="flex flex-wrap gap-2 mt-6 lg:mt-0" role="tablist" aria-label="Filter projects by category">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Editorial Asymmetrical Grid (Black, White, Red Accent Architecture) -->
+          <div id="projects-editorial-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           F. SKILLS & COMPETENCIES ("TOOLS & CAPABILITIES.")
+           ==================================================================== -->
+      <section id="skills" class="py-24 sm:py-32 border-b border-[#303030] bg-[#F2F2F0] text-[#111111]">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 mb-14 border-b border-[#111111]/20 reveal-on-scroll">
+            <div>
+              <span class="text-[11px] font-mono-editorial uppercase text-[#FF315A] block mb-3">04 / DISCIPLINARY MATRIX</span>
+              <h2 class="section-headline text-[#111111]">TOOLS &amp;<br>CAPABILITIES.</h2>
+            </div>
+            <p class="text-xs font-mono-editorial uppercase text-[#111111]/70 mt-4 md:mt-0 max-w-xs">
+              CORE SUBJECTS, TECHNICAL STACKS &amp; ANALYTICAL METHODS.
+            </p>
+          </div>
+
+          <!-- 4-Column Editorial Matrix -->
+          <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#111111]/20">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           G. ACHIEVEMENTS & CERTIFICATIONS ("MILESTONES.")
+           ==================================================================== -->
+      <section id="achievements" class="py-24 sm:py-32 border-b border-[#303030] bg-[#080808]">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 mb-14 border-b border-[#303030] reveal-on-scroll">
+            <div>
+              <span class="text-[11px] font-mono-editorial uppercase text-[#BDE8D2] block mb-3">05 / RECOGNITION &amp; CREDENTIALS</span>
+              <h2 class="section-headline text-white">MILESTONES.</h2>
+            </div>
+            <p class="text-xs font-mono-editorial uppercase text-[#A0A0A0] mt-4 md:mt-0">
+              DEMONSTRATION RECORDS &amp; VERIFIABLE CREDENTIALS
+            </p>
+          </div>
+
+          <div id="achievements-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           H. RESEARCH & EXPERIMENTS ("QUESTIONS INTO DISCOVERIES.")
+           ==================================================================== -->
+      <section id="research" class="py-24 sm:py-32 border-b border-[#303030] bg-[#111111]">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 mb-14 border-b border-[#303030] reveal-on-scroll">
+            <div>
+              <span class="text-[11px] font-mono-editorial uppercase text-[#FF315A] block mb-3">06 / LABORATORY &amp; INQUIRY</span>
+              <h2 class="section-headline text-white">QUESTIONS INTO<br>DISCOVERIES.</h2>
+            </div>
+            <p class="text-xs font-mono-editorial uppercase text-[#A0A0A0] mt-4 md:mt-0 max-w-xs">
+              HYPOTHESIS-DRIVEN INVESTIGATIONS &amp; EMPIRICAL DOCUMENTATION.
+            </p>
+          </div>
+
+          <div id="research-list" class="space-y-8">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           I. BEYOND ACADEMICS ("BEYOND THE CLASSROOM.")
+           ==================================================================== -->
+      <section id="activities" class="py-24 sm:py-32 border-b border-[#303030] bg-[#080808]">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 mb-14 border-b border-[#303030] reveal-on-scroll">
+            <div>
+              <span class="text-[11px] font-mono-editorial uppercase text-[#557BFF] block mb-3">07 / ENDURANCE &amp; PURSUITS</span>
+              <h2 class="section-headline text-white">BEYOND THE<br>CLASSROOM.</h2>
+            </div>
+            <p class="text-xs font-mono-editorial uppercase text-[#A0A0A0] mt-4 md:mt-0">
+              ATHLETICS, FIELD EXPLORATION &amp; PERSONAL DISCIPLINE
+            </p>
+          </div>
+
+          <div id="activities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           J. CONTACT & MINIMALIST FOOTER ("LET'S CONNECT.")
+           ==================================================================== -->
+      <section id="contact" class="py-24 sm:py-36 bg-[#080808] relative">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end pb-20 border-b border-[#303030] reveal-on-scroll">
+            <div class="lg:col-span-8">
+              <span class="text-[11px] font-mono-editorial uppercase text-[#FF315A] block mb-4">08 / INITIATE DIALOGUE</span>
+              <h2 class="hero-headline text-white mb-6">LET'S<br>CONNECT.</h2>
+              <p id="contact-subtitle" class="text-base sm:text-lg text-[#A0A0A0] max-w-xl leading-relaxed mb-8">
+                Interested in collaboration, academic opportunities or simply exchanging ideas? Feel free to get in touch.
+              </p>
+              <div class="flex flex-wrap items-center gap-4">
+                <a id="contact-email-btn" href="mailto:alexander.vance@example.edu" class="px-8 py-4 bg-[#FF315A] text-white text-xs font-bold tracking-[0.16em] uppercase hover:bg-white hover:text-[#080808] transition-colors">
+                  SEND AN EMAIL
+                </a>
+                <button id="copy-email-btn" type="button" class="px-6 py-4 border border-[#303030] text-xs font-mono-editorial uppercase text-white hover:border-white transition-colors">
+                  COPY ADDRESS
+                </button>
+              </div>
+            </div>
+
+            <!-- Social & Direct Links Column -->
+            <div class="lg:col-span-4 space-y-4">
+              <span class="block text-[10px] font-mono-editorial uppercase text-[#696969] mb-2">NETWORK &amp; REPOSITORIES</span>
+              <div id="contact-links-list" class="divide-y divide-[#303030] border-t border-b border-[#303030]">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Bottom -->
+          <footer class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-editorial uppercase text-[#696969]">
+            <div class="flex items-center gap-3">
+              <span id="footer-name" class="text-white font-semibold">ALEXANDER VANCE</span>
+              <span>© <span id="footer-year">2026</span></span>
+            </div>
+            <div id="footer-location">ZURICH, SWITZERLAND</div>
+            <div class="flex items-center gap-6">
+              <a href="#admin" class="text-[#696969] hover:text-white transition-colors">CMS PORTAL</a>
+              <a href="#top" class="text-white hover:text-[#FF315A] transition-colors">BACK TO TOP ↑</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       PROJECT DETAIL MODAL OVERLAY
+       ======================================================================== -->
+  <div id="project-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-black/90 backdrop-blur-md">
+    <div class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+      <div class="bg-[#111111] border border-[#303030] max-w-5xl w-full overflow-hidden relative my-8">
+        <!-- Top Sticky Modal Bar -->
+        <div class="flex items-center justify-between px-6 py-4 bg-[#080808] border-b border-[#303030]">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 bg-[#FF315A]"></span>
+            <span id="modal-project-meta" class="text-[11px] font-mono-editorial uppercase text-[#A0A0A0]">CATEGORY — YEAR</span>
+          </div>
+          <button id="close-project-modal" type="button" aria-label="Close Project Details" class="px-3 py-1.5 border border-[#303030] text-xs font-mono-editorial uppercase text-white hover:border-[#FF315A] hover:text-[#FF315A] transition-colors">
+            CLOSE [ESC]
+          </button>
+        </div>
+
+        <!-- Cover Media -->
+        <div class="aspect-[16/8] w-full bg-[#1B1B1B] overflow-hidden border-b border-[#303030]">
+          <img id="modal-project-cover" src="" alt="" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Project Content Body -->
+        <div class="p-6 sm:p-10 space-y-10">
+          <div>
+            <h2 id="modal-project-title" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">Project Title</h2>
+            <p id="modal-project-summary" class="text-base sm:text-lg text-[#A0A0A0] leading-relaxed"></p>
+          </div>
+
+          <!-- Technologies / Subjects Pills -->
+          <div id="modal-project-tech" class="flex flex-wrap gap-2"></div>
+
+          <!-- Structured Scientific / Engineering Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-b border-[#303030] py-8">
+            <div>
+              <h3 class="text-[11px] font-mono-editorial uppercase text-[#FF315A] mb-2">01 / OBJECTIVES</h3>
+              <p id="modal-project-objectives" class="text-sm text-[#A0A0A0] leading-relaxed"></p>
+            </div>
+            <div>
+              <h3 class="text-[11px] font-mono-editorial uppercase text-[#557BFF] mb-2">02 / METHODOLOGY</h3>
+              <p id="modal-project-methodology" class="text-sm text-[#A0A0A0] leading-relaxed"></p>
+            </div>
+            <div>
+              <h3 class="text-[11px] font-mono-editorial uppercase text-[#BDE8D2] mb-2">03 / RESULTS &amp; FINDINGS</h3>
+              <p id="modal-project-results" class="text-sm text-[#A0A0A0] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Full Description -->
+          <div>
+            <h3 class="text-[11px] font-mono-editorial uppercase text-white mb-3">DETAILED DOCUMENTATION</h3>
+            <div id="modal-project-full" class="text-sm sm:text-base text-[#A0A0A0] leading-relaxed whitespace-pre-line"></div>
+          </div>
+
+          <!-- Additional Gallery -->
+          <div id="modal-project-gallery-wrap" class="hidden">
+            <h3 class="text-[11px] font-mono-editorial uppercase text-white mb-4">SUPPLEMENTARY VISUALS</h3>
+            <div id="modal-project-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- External URL Action -->
+          <div id="modal-project-link-wrap" class="pt-2 hidden">
+            <a id="modal-project-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#080808] text-xs font-bold tracking-[0.14em] uppercase hover:bg-[#FF315A] hover:text-white transition-colors">
+              <span>VIEW EXTERNAL DOCUMENTATION</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ADMINISTRATOR PORTAL VIEW (#admin & #admin/*)
+       ======================================================================== -->
+  <div id="admin-app" class="hidden min-h-screen bg-[#080808] text-white">
+
+    <!-- A. ADMINISTRATOR LOGIN GATE (#admin) -->
+    <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-5">
+      <div class="max-w-md w-full bg-[#111111] border border-[#303030] p-8 sm:p-10">
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-[#303030]">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-[#FF315A]"></span>
+            <span class="text-xs font-mono-editorial uppercase text-white">PORTFOLIO CMS</span>
+          </div>
+          <a href="#" id="back-to-public-from-login" class="text-[11px] font-mono-editorial uppercase text-[#A0A0A0] hover:text-white">← PUBLIC SITE</a>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">ADMINISTRATOR<br>ACCESS.</h1>
+        <p class="text-xs text-[#A0A0A0] leading-relaxed mb-6">
+          Authenticate to manage portfolio records, media assets, and editorial layout settings.
+        </p>
+
+        <!-- Client-Side Security Notice -->
+        <div class="p-3.5 mb-6 bg-[#080808] border border-[#303030] text-[11px] text-[#A0A0A0] leading-relaxed">
+          <strong class="text-white uppercase font-mono-editorial block mb-1">Architecture Note:</strong>
+          Standalone client-side demonstration gate. Default demo credentials: <code class="text-[#BDE8D2]">admin</code> / <code class="text-[#BDE8D2]">portfolio2026</code>. Configure in <code class="text-white">ADMIN_CONFIG</code> or connect an OAuth/JWT backend API for production deployment.
+        </div>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="admin-username" class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">USERNAME</label>
+            <input id="admin-username" type="text" autocomplete="username" required value="admin"
+                   class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white focus:border-white">
+          </div>
+
+          <div>
+            <label for="admin-password" class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">PASSWORD</label>
+            <div class="relative">
+              <input id="admin-password" type="password" autocomplete="current-password" required value="portfolio2026"
+                     class="w-full px-4 py-3 pr-20 bg-[#080808] border border-[#303030] text-sm text-white focus:border-white">
+              <button id="toggle-password-btn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono-editorial uppercase text-[#A0A0A0] hover:text-white">
+                SHOW
+              </button>
+            </div>
+          </div>
+
+          <p id="admin-login-error" class="hidden text-xs text-[#FF315A] font-medium pt-1">Invalid administrator credentials.</p>
+
+          <button type="submit" class="w-full py-3.5 bg-white text-[#080808] text-xs font-bold tracking-[0.16em] uppercase hover:bg-[#FF315A] hover:text-white transition-colors mt-2">
+            ENTER WORKSPACE
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- B. AUTHENTICATED ADMIN WORKSPACE (#admin/dashboard etc.) -->
+    <div id="admin-workspace" class="hidden min-h-screen flex flex-col lg:flex-row">
+      <!-- Mobile Admin Header -->
+      <div class="lg:hidden flex items-center justify-between px-5 py-4 bg-[#111111] border-b border-[#303030]">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 bg-[#FF315A]"></span>
+          <span class="text-xs font-mono-editorial uppercase font-bold">CMS STUDIO</span>
+        </div>
+        <button id="admin-mobile-sidebar-btn" type="button" class="px-3 py-1.5 border border-[#303030] text-xs font-mono-editorial uppercase">
+          MENU
+        </button>
+      </div>
+
+      <!-- C. SIDEBAR NAVIGATION -->
+      <aside id="admin-sidebar" class="hidden lg:flex flex-col w-full lg:w-72 bg-[#111111] border-b lg:border-b-0 lg:border-r border-[#303030] shrink-0">
+        <div class="p-6 border-b border-[#303030] hidden lg:block">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2 h-2 bg-[#FF315A]"></span>
+            <span class="text-xs font-mono-editorial uppercase font-bold tracking-widest text-white">EDITORIAL CMS</span>
+          </div>
+          <p class="text-[11px] text-[#696969]">Portfolio Management System</p>
+        </div>
+
+        <nav aria-label="Administrator Navigation" class="flex-1 overflow-y-auto py-3 px-3 space-y-0.5 text-xs">
+          <button data-admin-route="dashboard" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors flex items-center justify-between">
+            <span>01. Dashboard</span>
+          </button>
+          <button data-admin-route="profile" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>02. Personal Info</span>
+          </button>
+          <button data-admin-route="about" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>03. About Me</span>
+          </button>
+          <button data-admin-route="academic" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>04. Academic History</span>
+          </button>
+          <button data-admin-route="projects" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>05. Projects</span>
+          </button>
+          <button data-admin-route="research" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>06. Research</span>
+          </button>
+          <button data-admin-route="skills" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>07. Skills</span>
+          </button>
+          <button data-admin-route="achievements" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>08. Achievements</span>
+          </button>
+          <button data-admin-route="gallery" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>09. Media Gallery</span>
+          </button>
+          <button data-admin-route="activities" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>10. Extracurricular</span>
+          </button>
+          <button data-admin-route="contact" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>11. Contact Info</span>
+          </button>
+          <button data-admin-route="settings" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>12. Appearance</span>
+          </button>
+          <button data-admin-route="backup" class="admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase transition-colors">
+            <span>13. Backup &amp; Restore</span>
+          </button>
+        </nav>
+
+        <div class="p-4 border-t border-[#303030] space-y-2">
+          <a href="#" id="admin-view-site-btn" class="block w-full text-center py-2.5 border border-[#303030] text-[11px] font-mono-editorial uppercase text-white hover:border-white transition-colors">
+            14. VIEW WEBSITE ↗
+          </a>
+          <button id="admin-logout-btn" type="button" class="w-full py-2.5 bg-[#1B1B1B] text-[11px] font-mono-editorial uppercase text-[#FF315A] hover:bg-[#FF315A] hover:text-white transition-colors">
+            15. LOGOUT
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Admin Content Container -->
+      <main id="admin-content-area" class="flex-1 p-5 sm:p-8 lg:p-12 max-w-6xl w-full overflow-x-hidden">
+        <!-- Dynamically rendered admin panels -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT (Data Store, IndexedDB Media, Router, Renderers, CMS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. SECURITY & CONFIGURATION
+         ====================================================================== */
+      const ADMIN_CONFIG = {
+        username: 'admin',
+        passwordHashOrDemo: 'portfolio2026', // Demo gate credential. Replace with backend auth API in production.
+        sessionKey: 'vance_portfolio_admin_session_v1',
+        storageKey: 'vance_portfolio_data_v1',
+        dbName: 'VancePortfolioMediaDB',
+        dbStore: 'images'
+      };
+
+      /* ======================================================================
+         2. DEFAULT DEMONSTRATION DATA (Clearly structured & editable)
+         ====================================================================== */
+      const DEFAULT_PORTFOLIO_DATA = {
+        lastSaved: new Date().toISOString(),
+        profile: {
+          name: 'ALEXANDER VANCE',
+          location: 'ZURICH / LONDON',
+          academicLevel: 'PRE-UNIVERSITY CANDIDATE — STEM & DESIGN',
+          availabilityBadge: '2026–2027 COHORT',
+          faviconSvg: ''
+        },
+        hero: {
+          topLabel: 'PERSONAL PORTFOLIO / 2026–2027',
+          headline: 'CURIOUS MIND.\nBUILT TO CREATE.',
+          subtitle: 'An independent student exploring science, engineering, technology and the world of creative possibilities.',
+          bgImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80'
+        },
+        about: {
+          fullName: 'Alexander Vance',
+          location: 'Zurich, Switzerland',
+          education: 'International Baccalaureate Academy',
+          academicLevel: 'Year 12 / Grade 11 (2026–2027)',
+          interests: 'Science / Mathematics / Engineering / Technology / Design',
+          leadStatement: 'Driven by first-principles thinking, I bridge theoretical physics and computational engineering with disciplined visual communication.',
+          biography: 'As a university-bound student, my academic focus centers on understanding how complex physical and digital systems behave under real-world constraints. Whether modeling aerodynamic lift profiles, investigating biochemical reaction kinetics, or architecting clean software tools, I approach every problem with rigorous empirical curiosity.\n\nNote: Demonstration profile text. Replace with verified personal narrative in the CMS.',
+          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80'
+        },
+        academics: [
+          {
+            id: 'acad-1',
+            year: '2024–2025',
+            institution: 'Demonstration International Secondary School',
+            qualification: 'Foundational STEM & Humanities Curriculum (Demo Entry)',
+            subjects: 'Mathematics, Physics, Chemistry, Computer Science, English Literature',
+            description: 'Completed foundational coursework with emphasis on quantitative modeling, laboratory instrumentation, and structured technical writing.',
+            image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80'
+          },
+          {
+            id: 'acad-2',
+            year: '2026–2027',
+            institution: 'International Baccalaureate Academy (Demo Entry)',
+            qualification: 'Upper Secondary Diploma Programme',
+            subjects: 'HL Physics, HL Mathematics: Analysis & Approaches, HL Computer Science, SL Chemistry',
+            description: 'Currently conducting independent laboratory investigations, extended mathematical essays, and computational simulations in preparation for undergraduate engineering studies.',
+            image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80'
+          },
+          {
+            id: 'acad-3',
+            year: '2027–2028',
+            institution: 'Target Undergraduate Engineering & Applied Sciences Track',
+            qualification: 'Planned B.Sc. / M.Eng. University Matriculation',
+            subjects: 'Aerospace Systems, Fluid Mechanics, Computational Design, Applied Mathematics',
+            description: 'Preparing portfolio and entrance examinations for research-intensive university engineering faculties.',
+            image: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=80'
+          }
+        ],
+        projects: [
+          {
+            id: 'proj-1',
+            title: 'Aerodynamics and Winglet Analysis',
+            category: 'ENGINEERING',
+            year: '2026',
+            published: true,
+            featuredSize: 'large',
+            themeStyle: 'dark',
+            shortDescription: 'Comparative wind-tunnel and CFD study evaluating induced drag reduction across blended and raked wingtip geometries.',
+            fullDescription: 'This demonstration engineering investigation models tip-vortex dissipation across four subsonic airfoil configurations. By pairing low-speed open-circuit wind tunnel force measurements with 2D/3D panel method simulations, the study quantifies lift-to-drag ratio improvements across angles of attack ranging from 0° to 14°.',
+            objectives: 'Quantify induced drag reduction and spanwise lift efficiency gains introduced by canted winglets at low Reynolds numbers.',
+            methodology: 'Fabricated 3D-printed NACA 2412 wing sections, calibrated strain-gauge balance sensors, and cross-validated empirical data against open-source CFD solvers.',
+            results: 'Observed an 11.4% improvement in L/D ratio at 6° angle of attack with a 35-degree canted winglet profile (demonstration dataset).',
+            technologies: ['Fluid Mechanics', 'CAD Modeling', 'Python Data Analysis', 'Wind Tunnel Testing'],
+            coverImage: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1400&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80'
+            ],
+            externalUrl: 'https://example.org/aerodynamics-demo'
+          },
+          {
+            id: 'proj-2',
+            title: 'The Effect of Temperature on Fermentation',
+            category: 'SCIENCE',
+            year: '2026',
+            published: true,
+            featuredSize: 'medium',
+            themeStyle: 'light',
+            shortDescription: 'Quantitative respirometry measuring Saccharomyces cerevisiae CO₂ evolution rates across controlled thermal gradients.',
+            fullDescription: 'A controlled biochemical kinetics experiment investigating enzymatic reaction velocity and thermal denaturation thresholds in yeast glycolysis. Gas pressure transducers logged real-time CO₂ output every 15 seconds across five isothermal water-bath regimes (15°C to 55°C).',
+            objectives: 'Determine the optimal thermal window and activation energy curve for anaerobic respiration prior to enzyme denaturation.',
+            methodology: 'Prepared standardized sucrose substrates, maintained ±0.2°C thermal stability, and computed initial reaction rates via linear regression.',
+            results: 'Peak reaction velocity occurred at 37.5°C, followed by rapid exponential decline above 45°C due to tertiary protein unfolding.',
+            technologies: ['Biochemistry', 'Data Logging', 'Statistical Regression', 'Laboratory Protocol'],
+            coverImage: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80',
+            gallery: [],
+            externalUrl: ''
+          },
+          {
+            id: 'proj-3',
+            title: 'Orbital Trajectory & Hohmann Transfer Simulator',
+            category: 'MATHEMATICS',
+            year: '2025',
+            published: true,
+            featuredSize: 'medium',
+            themeStyle: 'dark',
+            shortDescription: 'Numerical integration engine solving two-body and restricted three-body orbital mechanics using Runge-Kutta methods.',
+            fullDescription: 'Built from scratch in vanilla JavaScript and Python to visualize delta-v budgets, orbital eccentricity, and phase-angle windows for interplanetary transfer orbits.',
+            objectives: 'Compare analytical vis-viva Hohmann transfer predictions against RK4 numerical integration under gravitational perturbations.',
+            methodology: 'Formulated coupled second-order differential equations in polar coordinates and verified conservation of specific orbital energy.',
+            results: 'Achieved <0.002% energy drift over 10,000 simulated orbital periods.',
+            technologies: ['Differential Equations', 'RK4 Numerical Methods', 'JavaScript Canvas', 'Astrodynamics'],
+            coverImage: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80',
+            gallery: [],
+            externalUrl: 'https://example.org/orbital-sim-demo'
+          },
+          {
+            id: 'proj-4',
+            title: 'Telemetry & Micro-Controller Flight Computer',
+            category: 'TECHNOLOGY',
+            year: '2025',
+            published: true,
+            featuredSize: 'large',
+            themeStyle: 'light',
+            shortDescription: 'Embedded sensor fusion firmware logging barometric altitude, 9-DOF inertial orientation, and Kalman-filtered velocity.',
+            fullDescription: 'Designed a compact avionics telemetry module for model rocketry and high-altitude balloon payloads, combining a 32-bit microcontroller with redundant flash storage and real-time ground telemetry.',
+            objectives: 'Eliminate barometric noise during transonic pressure spikes using a discrete Kalman filter.',
+            methodology: 'Implemented sensor fusion in C++ and built a browser-based ground station dashboard for post-flight CSV diagnostics.',
+            results: 'Reduced apogee altitude estimation variance by 68% compared to raw barometric readings.',
+            technologies: ['Embedded C++', 'Kalman Filtering', 'PCB Design', 'Telemetry UI'],
+            coverImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+            gallery: [],
+            externalUrl: ''
+          }
+        ],
+        skills: [
+          {
+            id: 'skill-cat-1',
+            category: 'ACADEMIC',
+            items: ['Mathematics (Calculus & Linear Algebra)', 'Physics (Mechanics & Electromagnetism)', 'Chemistry (Kinetics & Thermodynamics)', 'Biology (Cellular Systems)']
+          },
+          {
+            id: 'skill-cat-2',
+            category: 'TECHNICAL',
+            items: ['HTML5 & Semantic Architecture', 'CSS3 / Swiss Grid Systems', 'JavaScript (ES6+ / Canvas)', 'Python (NumPy / SciPy / Matplotlib)', 'Embedded C++ & CAD']
+          },
+          {
+            id: 'skill-cat-3',
+            category: 'CREATIVE',
+            items: ['Editorial Presentation Design', 'Scientific Research Synthesis', 'Visual Communication', 'Technical Diagramming']
+          },
+          {
+            id: 'skill-cat-4',
+            category: 'PERSONAL',
+            items: ['First-Principles Critical Thinking', 'Structured Problem Solving', 'Interdisciplinary Teamwork', 'Clear Academic Communication']
+          }
+        ],
+        achievements: [
+          {
+            id: 'ach-1',
+            title: 'Demonstration Regional Physics & Engineering Symposium — Finalist',
+            organization: 'Youth Science & Engineering Forum (Demo Record)',
+            date: 'November 2026',
+            description: 'Presented experimental findings on low-Reynolds-number winglet geometries before an academic panel.',
+            image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+            url: ''
+          },
+          {
+            id: 'ach-2',
+            title: 'Demonstration National Mathematical Modeling Challenge — Distinction',
+            organization: 'Applied Mathematics Society (Demo Record)',
+            date: 'May 2026',
+            description: 'Collaborated in a four-student team to formulate a stochastic optimization model within a 96-hour window.',
+            image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80',
+            url: ''
+          }
+        ],
+        research: [
+          {
+            id: 'res-1',
+            title: 'Investigation of Boundary Layer Transition on Asymmetric Airfoils',
+            subject: 'AEROSPACE & FLUID DYNAMICS',
+            question: 'How does surface roughness placement along the leading 15% chord affect laminar-to-turbulent boundary layer transition at Re = 1.5 × 10⁵?',
+            hypothesis: 'Introducing controlled micro-turbulators at 10% chord will delay laminar separation bubbles and stabilize lift slope near stall.',
+            methodology: 'Flow visualization using smoke-wire photography paired with differential pressure taps along upper camber surfaces.',
+            findings: 'Leading-edge trip strips suppressed separation bubble hysteresis by 22% while incurring a minimal 3.1% skin-friction drag penalty.',
+            image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80',
+            link: 'https://example.org/research-paper-demo'
+          },
+          {
+            id: 'res-2',
+            title: 'Algorithmic Complexity of Shortest-Path Heuristics in Dynamic Graphs',
+            subject: 'COMPUTER SCIENCE & DISCRETE MATH',
+            question: 'Under what edge-mutation frequencies does D* Lite outperform repeated A* recomputation on sparse planar graphs?',
+            hypothesis: 'When fewer than 12% of active path edges mutate per step, incremental heuristic repair reduces node expansions by an order of magnitude.',
+            methodology: 'Benchmarked Python and C++ implementations across 500 procedurally generated weighted grid topologies.',
+            findings: 'Confirmed crossover threshold at 14.5% edge mutation density, providing clear guidelines for autonomous rover path planning.',
+            image: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80',
+            link: ''
+          }
+        ],
+        activities: [
+          {
+            id: 'act-1',
+            title: 'Endurance Road Cycling',
+            description: 'Long-distance alpine climbs and aerodynamic pacing analysis, logging over 4,500 km annually.',
+            image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80'
+          },
+          {
+            id: 'act-2',
+            title: 'Long-Distance Running',
+            description: 'Structured half-marathon training focused on aerobic threshold discipline and mental resilience.',
+            image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=80'
+          },
+          {
+            id: 'act-3',
+            title: 'Aerospace & Open-Source Hardware',
+            description: 'Building autonomous gliders, reading technical monographs, and contributing to student engineering clubs.',
+            image: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=80'
+          }
+        ],
+        gallery: [
+          {
+            id: 'gal-1',
+            title: 'Wind Tunnel Test Rig Calibration',
+            caption: 'Instrumentation setup for subsonic airfoil pressure distribution testing.',
+            image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80'
+          },
+          {
+            id: 'gal-2',
+            title: 'Avionics Telemetry Prototype',
+            caption: 'Custom microcontroller sensor board prepared for altitude logging.',
+            image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80'
+          }
+        ],
+        contact: {
+          subtitle: 'Interested in collaboration, academic opportunities or simply exchanging ideas? Feel free to get in touch.',
+          email: 'alexander.vance@example.edu',
+          linkedin: 'https://linkedin.com',
+          github: 'https://github.com',
+          instagram: 'https://instagram.com',
+          otherLabel: 'ResearchGate / ORCID',
+          otherUrl: 'https://orcid.org'
+        },
+        appearance: {
+          bgMain: '#080808',
+          bgSecondary: '#111111',
+          textPrimary: '#FFFFFF',
+          accentColor: '#FF315A',
+          fontPrimary: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+          fontSecondary: "'Space Grotesk', 'DM Sans', sans-serif",
+          navAbout: 'ABOUT',
+          navWork: 'WORK',
+          navAcademic: 'ACADEMIC',
+          navContact: 'CONTACT'
+        }
+      };
+
+      /* ======================================================================
+         3. INDEXEDDB MEDIA STORAGE ENGINE (Handles Uploaded Images Cleanly)
+         ====================================================================== */
+      const MediaDB = {
+        db: null,
+        init() {
+          return new Promise((resolve) => {
+            if (!window.indexedDB) {
+              resolve(null);
+              return;
+            }
+            const request = indexedDB.open(ADMIN_CONFIG.dbName, 1);
+            request.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(ADMIN_CONFIG.dbStore)) {
+                db.createObjectStore(ADMIN_CONFIG.dbStore, { keyPath: 'id' });
+              }
+            };
+            request.onsuccess = (e) => {
+              this.db = e.target.result;
+              resolve(this.db);
+            };
+            request.onerror = () => {
+              resolve(null);
+            };
+          });
+        },
+        saveImage(id, dataUrl, meta = {}) {
+          return new Promise((resolve, reject) => {
+            if (!this.db) {
+              resolve(dataUrl);
+              return;
+            }
+            const tx = this.db.transaction(ADMIN_CONFIG.dbStore, 'readwrite');
+            const store = tx.objectStore(ADMIN_CONFIG.dbStore);
+            store.put({ id, dataUrl, ...meta, updatedAt: Date.now() });
+            tx.oncomplete = () => resolve(`idb://${id}`);
+            tx.onerror = (err) => reject(err);
+          });
+        },
+        getImage(id) {
+          return new Promise((resolve) => {
+            if (!this.db) {
+              resolve(null);
+              return;
+            }
+            const tx = this.db.transaction(ADMIN_CONFIG.dbStore, 'readonly');
+            const store = tx.objectStore(ADMIN_CONFIG.dbStore);
+            const req = store.get(id);
+            req.onsuccess = () => resolve(req.result ? req.result.dataUrl : null);
+            req.onerror = () => resolve(null);
+          });
+        },
+        getAllImages() {
+          return new Promise((resolve) => {
+            if (!this.db) {
+              resolve([]);
+              return;
+            }
+            const tx = this.db.transaction(ADMIN_CONFIG.dbStore, 'readonly');
+            const store = tx.objectStore(ADMIN_CONFIG.dbStore);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          });
+        },
+        deleteImage(id) {
+          return new Promise((resolve) => {
+            if (!this.db) {
+              resolve();
+              return;
+            }
+            const tx = this.db.transaction(ADMIN_CONFIG.dbStore, 'readwrite');
+            tx.objectStore(ADMIN_CONFIG.dbStore).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        }
+      };
+
+      /* Helper to resolve either normal URLs or idb:// references into an <img> element */
+      async function resolveImageSource(src, imgElement, fallbackUrl) {
+        const fallback = fallbackUrl || 'https://placehold.co/1200x800/111111/696969?text=VISUAL+ASSET';
+        if (!src) {
+          imgElement.src = fallback;
+          return;
+        }
+        if (src.startsWith('idb://')) {
+          const id = src.replace('idb://', '');
+          const dataUrl = await MediaDB.getImage(id);
+          imgElement.src = dataUrl || fallback;
+        } else {
+          imgElement.src = src;
+        }
+        imgElement.onerror = function () {
+          this.onerror = null;
+          this.src = fallback;
+        };
+      }
+
+      /* Read File input via FileReader and store in IndexedDB */
+      function handleFileUploadToDB(file) {
+        return new Promise((resolve, reject) => {
+          if (!file) {
+            reject(new Error('No file selected.'));
+            return;
+          }
+          const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+          if (!validTypes.includes(file.type)) {
+            reject(new Error('Unsupported format. Please upload JPG, JPEG, PNG, or WEBP.'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            try {
+              const id = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+              const ref = await MediaDB.saveImage(id, e.target.result, { name: file.name, type: file.type });
+              resolve({ ref, dataUrl: e.target.result });
+            } catch (err) {
+              reject(err);
+            }
+          };
+          reader.onerror = () => reject(new Error('Failed to read image file.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ======================================================================
+         4. STATE MANAGEMENT & PERSISTENCE
+         ====================================================================== */
+      let portfolioData = loadPortfolioData();
+      let activeProjectFilter = 'ALL';
+
+      function loadPortfolioData() {
+        try {
+          const raw = localStorage.getItem(ADMIN_CONFIG.storageKey);
+          if (!raw) return structuredClone(DEFAULT_PORTFOLIO_DATA);
+          const parsed = JSON.parse(raw);
+          return deepMerge(structuredClone(DEFAULT_PORTFOLIO_DATA), parsed);
+        } catch (err) {
+          console.error('Error loading portfolio data:', err);
+          return structuredClone(DEFAULT_PORTFOLIO_DATA);
+        }
+      }
+
+      function savePortfolioData(showNotification = true) {
+        try {
+          portfolioData.lastSaved = new Date().toISOString();
+          localStorage.setItem(ADMIN_CONFIG.storageKey, JSON.stringify(portfolioData));
+          applyAppearanceVariables();
+          renderPublicPortfolio();
+          if (showNotification) {
+            showToast('Changes saved and published to portfolio.', 'success');
+          }
+        } catch (err) {
+          console.error('Save failed:', err);
+          showToast('Storage error: Could not save changes.', 'error');
+        }
+      }
+
+      function deepMerge(target, source) {
+        for (const key in source) {
+          if (Array.isArray(source[key])) {
+            target[key] = source[key];
+          } else if (source[key] && typeof source[key] === 'object') {
+            if (!target[key]) target[key] = {};
+            deepMerge(target[key], source[key]);
+          } else if (source[key] !== undefined) {
+            target[key] = source[key];
+          }
+        }
+        return target;
+      }
+
+      /* ======================================================================
+         5. SAFE DOM & UI UTILITIES (Toast, Confirm Dialog, Escaping)
+         ====================================================================== */
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const accent = type === 'error' ? '#FF315A' : type === 'success' ? '#BDE8D2' : '#557BFF';
+        el.className = 'pointer-events-auto bg-[#111111] border border-[#303030] p-4 shadow-2xl flex items-start gap-3 transition-all duration-300';
+        el.style.borderLeft = `3px solid ${accent}`;
+
+        const dot = document.createElement('span');
+        dot.className = 'w-2 h-2 mt-1.5 shrink-0';
+        dot.style.backgroundColor = accent;
+
+        const text = document.createElement('p');
+        text.className = 'text-xs text-white leading-relaxed';
+        text.textContent = message;
+
+        el.appendChild(dot);
+        el.appendChild(text);
+        container.appendChild(el);
+
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 3400);
+      }
+
+      function showConfirmDialog(title, message) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('confirm-modal');
+          const titleEl = document.getElementById('confirm-modal-title');
+          const msgEl = document.getElementById('confirm-modal-message');
+          const okBtn = document.getElementById('confirm-modal-ok');
+          const cancelBtn = document.getElementById('confirm-modal-cancel');
+
+          titleEl.textContent = title;
+          msgEl.textContent = message;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+
+          const cleanup = (result) => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            resolve(result);
+          };
+
+          const onOk = () => cleanup(true);
+          const onCancel = () => cleanup(false);
+
+          okBtn.addEventListener('click', onOk);
+          cancelBtn.addEventListener('click', onCancel);
+        });
+      }
+
+      function applyAppearanceVariables() {
+        const app = portfolioData.appearance;
+        const root = document.documentElement;
+        root.style.setProperty('--bg-main', app.bgMain || '#080808');
+        root.style.setProperty('--bg-secondary', app.bgSecondary || '#111111');
+        root.style.setProperty('--text-primary', app.textPrimary || '#FFFFFF');
+        root.style.setProperty('--accent-red', app.accentColor || '#FF315A');
+        root.style.setProperty('--font-primary', app.fontPrimary || "'Inter', 'Helvetica Neue', Arial, sans-serif");
+        root.style.setProperty('--font-secondary', app.fontSecondary || "'Space Grotesk', 'DM Sans', sans-serif");
+      }
+
+      /* ======================================================================
+         6. PUBLIC PORTFOLIO RENDERER (Safe DOM Construction)
+         ====================================================================== */
+      function renderPublicPortfolio() {
+        const d = portfolioData;
+
+        // Navigation & Profile
+        document.getElementById('nav-brand-name').textContent = d.profile.name;
+        document.getElementById('nav-availability-text').textContent = d.profile.availabilityBadge;
+        document.getElementById('nav-link-about').textContent = d.appearance.navAbout || 'ABOUT';
+        document.getElementById('nav-link-work').textContent = d.appearance.navWork || 'WORK';
+        document.getElementById('nav-link-academic').textContent = d.appearance.navAcademic || 'ACADEMIC';
+        document.getElementById('nav-link-contact').textContent = d.appearance.navContact || 'CONTACT';
+
+        // Hero Section
+        document.getElementById('hero-top-label').textContent = d.hero.topLabel;
+        const heroHeadlineEl = document.getElementById('hero-headline');
+        heroHeadlineEl.textContent = '';
+        d.hero.headline.split('\n').forEach((line, idx) => {
+          if (idx > 0) heroHeadlineEl.appendChild(document.createElement('br'));
+          heroHeadlineEl.appendChild(document.createTextNode(line));
+        });
+        document.getElementById('hero-subtitle').textContent = d.hero.subtitle;
+        document.getElementById('hero-location').textContent = d.profile.location;
+        document.getElementById('hero-level').textContent = d.profile.academicLevel;
+        resolveImageSource(d.hero.bgImage, document.getElementById('hero-bg-image'), 'https://placehold.co/1920x1080/080808/303030?text=HERO+VISUAL');
+
+        // About Section
+        document.getElementById('about-name').textContent = d.about.fullName;
+        document.getElementById('about-location').textContent = d.about.location;
+        document.getElementById('about-education').textContent = d.about.education;
+        document.getElementById('about-level').textContent = d.about.academicLevel;
+        document.getElementById('about-interests').textContent = d.about.interests;
+        document.getElementById('about-lead').textContent = d.about.leadStatement;
+        document.getElementById('about-biography').textContent = d.about.biography;
+        resolveImageSource(d.about.photo, document.getElementById('about-photo'), 'https://placehold.co/800x1000/111111/A0A0A0?text=CANDIDATE');
+
+        // Academic Journey
+        renderAcademicsSection();
+
+        // Selected Works (Projects)
+        renderProjectsSection();
+
+        // Skills & Competencies
+        renderSkillsSection();
+
+        // Achievements & Certifications
+        renderAchievementsSection();
+
+        // Research & Experiments
+        renderResearchSection();
+
+        // Beyond Academics
+        renderActivitiesSection();
+
+        // Contact & Footer
+        document.getElementById('contact-subtitle').textContent = d.contact.subtitle;
+        const emailBtn = document.getElementById('contact-email-btn');
+        emailBtn.href = `mailto:${d.contact.email}`;
+        emailBtn.textContent = `EMAIL — ${d.contact.email}`;
+
+        const linksContainer = document.getElementById('contact-links-list');
+        linksContainer.textContent = '';
+        const socialEntries = [
+          { label: 'LINKEDIN', url: d.contact.linkedin },
+          { label: 'GITHUB', url: d.contact.github },
+          { label: 'INSTAGRAM', url: d.contact.instagram },
+          { label: d.contact.otherLabel || 'PORTFOLIO ARCHIVE', url: d.contact.otherUrl }
+        ].filter(item => item.url && item.url.trim() !== '');
+
+        socialEntries.forEach(item => {
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'flex items-center justify-between py-3.5 text-xs font-mono-editorial uppercase text-white hover:text-[#FF315A] transition-colors';
+
+          const spanLabel = document.createElement('span');
+          spanLabel.textContent = item.label;
+          const spanArrow = document.createElement('span');
+          spanArrow.textContent = '↗';
+
+          a.appendChild(spanLabel);
+          a.appendChild(spanArrow);
+          linksContainer.appendChild(a);
+        });
+
+        document.getElementById('footer-name').textContent = d.profile.name;
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+        document.getElementById('footer-location').textContent = d.about.location;
+
+        observeRevealElements();
+      }
+
+      function renderAcademicsSection() {
+        const container = document.getElementById('academic-timeline-list');
+        container.textContent = '';
+
+        portfolioData.academics.forEach((entry, index) => {
+          const row = document.createElement('article');
+          row.className = 'py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal-on-scroll';
+
+          // Year & Index Column
+          const colYear = document.createElement('div');
+          colYear.className = 'lg:col-span-3';
+          const num = document.createElement('span');
+          num.className = 'block text-[10px] font-mono-editorial uppercase text-[#FF315A] mb-2';
+          num.textContent = `STAGE 0${index + 1}`;
+          const yearEl = document.createElement('h3');
+          yearEl.className = 'text-2xl sm:text-3xl font-extrabold text-white tracking-tight';
+          yearEl.textContent = entry.year;
+          colYear.appendChild(num);
+          colYear.appendChild(yearEl);
+
+          // Details Column
+          const colMain = document.createElement('div');
+          colMain.className = 'lg:col-span-6 space-y-3';
+          const instEl = document.createElement('h4');
+          instEl.className = 'text-xl sm:text-2xl font-bold text-white';
+          instEl.textContent = entry.institution;
+
+          const qualEl = document.createElement('p');
+          qualEl.className = 'text-xs font-mono-editorial uppercase text-[#BDE8D2]';
+          qualEl.textContent = entry.qualification;
+
+          const subjEl = document.createElement('p');
+          subjEl.className = 'text-xs font-mono-editorial text-[#A0A0A0] pt-1';
+          subjEl.textContent = `SUBJECTS: ${entry.subjects}`;
+
+          const descEl = document.createElement('p');
+          descEl.className = 'text-sm text-[#A0A0A0] leading-relaxed pt-2';
+          descEl.textContent = entry.description;
+
+          colMain.appendChild(instEl);
+          colMain.appendChild(qualEl);
+          colMain.appendChild(subjEl);
+          colMain.appendChild(descEl);
+
+          // Visual / Document Thumbnail Column
+          const colMedia = document.createElement('div');
+          colMedia.className = 'lg:col-span-3';
+          if (entry.image) {
+            const frame = document.createElement('div');
+            frame.className = 'aspect-[16/10] border border-[#303030] bg-[#080808] overflow-hidden';
+            const img = document.createElement('img');
+            img.alt = entry.institution;
+            img.className = 'w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500';
+            resolveImageSource(entry.image, img);
+            frame.appendChild(img);
+            colMedia.appendChild(frame);
+          }
+
+          row.appendChild(colYear);
+          row.appendChild(colMain);
+          row.appendChild(colMedia);
+          container.appendChild(row);
+        });
+      }
+
+      function renderProjectsSection() {
+        const publishedProjects = portfolioData.projects.filter(p => p.published !== false);
+
+        // Build Category Filter Tabs
+        const filterBar = document.getElementById('project-filter-bar');
+        filterBar.textContent = '';
+        const categories = ['ALL', ...new Set(publishedProjects.map(p => p.category.toUpperCase()))];
+
+        categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = activeProjectFilter === cat;
+          btn.className = isActive
+            ? 'px-3.5 py-2 text-[11px] font-mono-editorial uppercase bg-[#FF315A] text-white font-semibold'
+            : 'px-3.5 py-2 text-[11px] font-mono-editorial uppercase border border-[#303030] text-[#A0A0A0] hover:text-white hover:border-white transition-colors';
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeProjectFilter = cat;
+            renderProjectsSection();
+          });
+          filterBar.appendChild(btn);
+        });
+
+        // Build Asymmetrical Editorial Grid (Reference 02 Inspired)
+        const grid = document.getElementById('projects-editorial-grid');
+        grid.textContent = '';
+
+        const filtered = activeProjectFilter === 'ALL'
+          ? publishedProjects
+          : publishedProjects.filter(p => p.category.toUpperCase() === activeProjectFilter);
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'col-span-12 py-16 text-center border border-[#303030] text-sm text-[#A0A0A0]';
+          empty.textContent = 'No published projects match the selected filter.';
+          grid.appendChild(empty);
+          return;
+        }
+
+        // Asymmetrical column spans pattern: 7 / 5 / 5 / 7 for editorial studio rhythm
+        const spanPattern = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
+
+        filtered.forEach((project, idx) => {
+          const spanClass = spanPattern[idx % spanPattern.length];
+          const isLightPanel = project.themeStyle === 'light';
+
+          const card = document.createElement('article');
+          card.className = `project-card ${spanClass} group cursor-pointer flex flex-col justify-between border transition-colors ${
+            isLightPanel
+              ? 'bg-[#F2F2F0] text-[#111111] border-[#F2F2F0]'
+              : 'bg-[#111111] text-white border-[#303030] hover:border-[#FF315A]'
+          } reveal-on-scroll is-visible`;
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Open project details: ${project.title}`);
+
+          card.addEventListener('click', () => openProjectModal(project));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProjectModal(project);
+            }
+          });
+
+          // Top Editorial Header Strip with Thin Red Line Accent
+          const topBar = document.createElement('div');
+          topBar.className = `px-6 pt-5 pb-4 flex items-center justify-between border-b ${
+            isLightPanel ? 'border-[#111111]/15' : 'border-[#303030]'
+          }`;
+
+          const catWrap = document.createElement('div');
+          catWrap.className = 'flex items-center gap-2.5';
+          const dot = document.createElement('span');
+          dot.className = 'w-2 h-2 bg-[#FF315A]';
+          const catText = document.createElement('span');
+          catText.className = 'text-[11px] font-mono-editorial uppercase font-semibold';
+          catText.textContent = `${project.category} / ${project.year}`;
+          catWrap.appendChild(dot);
+          catWrap.appendChild(catText);
+
+          const indexTag = document.createElement('span');
+          indexTag.className = `text-[11px] font-mono-editorial ${isLightPanel ? 'text-[#111111]/60' : 'text-[#696969]'}`;
+          indexTag.textContent = `PRJ—0${idx + 1}`;
+
+          topBar.appendChild(catWrap);
+          topBar.appendChild(indexTag);
+
+          // Media Container
+          const mediaWrap = document.createElement('div');
+          mediaWrap.className = 'project-card-media aspect-[16/10] w-full overflow-hidden bg-[#1B1B1B] relative';
+          const img = document.createElement('img');
+          img.alt = project.title;
+          img.className = 'w-full h-full object-cover';
+          resolveImageSource(project.coverImage, img);
+          mediaWrap.appendChild(img);
+
+          // Bottom Typography & Metadata Block
+          const bodyBlock = document.createElement('div');
+          bodyBlock.className = 'p-6 sm:p-8 flex-grow flex flex-col justify-between';
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'project-title-display mb-3 group-hover:text-[#FF315A] transition-colors';
+          titleEl.textContent = project.title;
+
+          const descEl = document.createElement('p');
+          descEl.className = `text-sm leading-relaxed mb-6 ${isLightPanel ? 'text-[#111111]/75' : 'text-[#A0A0A0]'}`;
+          descEl.textContent = project.shortDescription;
+
+          const footerRow = document.createElement('div');
+          footerRow.className = `pt-4 border-t flex items-center justify-between gap-4 ${
+            isLightPanel ? 'border-[#111111]/15' : 'border-[#303030]'
+          }`;
+
+          const tagsText = document.createElement('span');
+          tagsText.className = `text-[11px] font-mono-editorial uppercase truncate ${isLightPanel ? 'text-[#111111]/70' : 'text-[#696969]'}`;
+          tagsText.textContent = (project.technologies || []).slice(0, 3).join(' · ');
+
+          const ctaSpan = document.createElement('span');
+          ctaSpan.className = 'text-[11px] font-mono-editorial uppercase font-bold shrink-0 text-[#FF315A]';
+          ctaSpan.textContent = 'CASE STUDY →';
+
+          footerRow.appendChild(tagsText);
+          footerRow.appendChild(ctaSpan);
+
+          bodyBlock.appendChild(titleEl);
+          bodyBlock.appendChild(descEl);
+          bodyBlock.appendChild(footerRow);
+
+          card.appendChild(topBar);
+          card.appendChild(mediaWrap);
+          card.appendChild(bodyBlock);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderSkillsSection() {
+        const grid = document.getElementById('skills-grid');
+        grid.textContent = '';
+
+        portfolioData.skills.forEach((group, idx) => {
+          const cell = document.createElement('div');
+          cell.className = 'p-6 sm:p-8 border-r border-b border-[#111111]/20 flex flex-col justify-between reveal-on-scroll';
+
+          const header = document.createElement('div');
+          header.className = 'mb-8';
+          const num = document.createElement('span');
+          num.className = 'block text-[10px] font-mono-editorial uppercase text-[#FF315A] mb-2';
+          num.textContent = `0${idx + 1}`;
+          const title = document.createElement('h3');
+          title.className = 'text-xl font-extrabold tracking-tight uppercase text-[#111111]';
+          title.textContent = group.category;
+          header.appendChild(num);
+          header.appendChild(title);
+
+          const list = document.createElement('ul');
+          list.className = 'space-y-3';
+          group.items.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'text-sm font-medium text-[#111111]/85 pb-2.5 border-b border-[#111111]/10 flex items-center justify-between';
+            const span = document.createElement('span');
+            span.textContent = item;
+            const dash = document.createElement('span');
+            dash.className = 'text-xs text-[#FF315A]';
+            dash.textContent = '—';
+            li.appendChild(span);
+            li.appendChild(dash);
+            list.appendChild(li);
+          });
+
+          cell.appendChild(header);
+          cell.appendChild(list);
+          grid.appendChild(cell);
+        });
+      }
+
+      function renderAchievementsSection() {
+        const list = document.getElementById('achievements-list');
+        list.textContent = '';
+
+        portfolioData.achievements.forEach((ach, idx) => {
+          const card = document.createElement('article');
+          card.className = 'border border-[#303030] bg-[#111111] p-6 sm:p-8 flex flex-col justify-between reveal-on-scroll';
+
+          const top = document.createElement('div');
+          const meta = document.createElement('div');
+          meta.className = 'flex items-center justify-between text-[11px] font-mono-editorial uppercase text-[#A0A0A0] mb-4';
+          const dateSpan = document.createElement('span');
+          dateSpan.textContent = ach.date;
+          const badgeSpan = document.createElement('span');
+          badgeSpan.className = 'text-[#BDE8D2]';
+          badgeSpan.textContent = `RECORD 0${idx + 1}`;
+          meta.appendChild(dateSpan);
+          meta.appendChild(badgeSpan);
+
+          const title = document.createElement('h3');
+          title.className = 'text-xl sm:text-2xl font-bold text-white mb-2';
+          title.textContent = ach.title;
+
+          const org = document.createElement('p');
+          org.className = 'text-xs font-mono-editorial uppercase text-[#FF315A] mb-4';
+          org.textContent = ach.organization;
+
+          const desc = document.createElement('p');
+          desc.className = 'text-sm text-[#A0A0A0] leading-relaxed mb-6';
+          desc.textContent = ach.description;
+
+          top.appendChild(meta);
+          top.appendChild(title);
+          top.appendChild(org);
+          top.appendChild(desc);
+
+          const bottom = document.createElement('div');
+          if (ach.image) {
+            const imgWrap = document.createElement('div');
+            imgWrap.className = 'aspect-[16/9] border border-[#303030] overflow-hidden mb-4 bg-[#080808]';
+            const img = document.createElement('img');
+            img.alt = ach.title;
+            img.className = 'w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500';
+            resolveImageSource(ach.image, img);
+            imgWrap.appendChild(img);
+            bottom.appendChild(imgWrap);
+          }
+
+          if (ach.url) {
+            const link = document.createElement('a');
+            link.href = ach.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'inline-block text-[11px] font-mono-editorial uppercase text-white hover:text-[#FF315A]';
+            link.textContent = 'VERIFY CREDENTIAL ↗';
+            bottom.appendChild(link);
+          }
+
+          card.appendChild(top);
+          card.appendChild(bottom);
+          list.appendChild(card);
+        });
+      }
+
+      function renderResearchSection() {
+        const container = document.getElementById('research-list');
+        container.textContent = '';
+
+        portfolioData.research.forEach((item, idx) => {
+          const article = document.createElement('article');
+          article.className = 'border border-[#303030] bg-[#080808] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 reveal-on-scroll';
+
+          const left = document.createElement('div');
+          left.className = 'lg:col-span-8 space-y-5';
+
+          const tag = document.createElement('div');
+          tag.className = 'flex items-center gap-3 text-[11px] font-mono-editorial uppercase text-[#FF315A]';
+          tag.textContent = `PAPER 0${idx + 1} — ${item.subject}`;
+
+          const title = document.createElement('h3');
+          title.className = 'text-2xl sm:text-3xl font-extrabold text-white tracking-tight';
+          title.textContent = item.title;
+
+          const gridSpecs = document.createElement('div');
+          gridSpecs.className = 'grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3 border-t border-[#303030]';
+
+          const blocks = [
+            { label: 'RESEARCH QUESTION', value: item.question },
+            { label: 'HYPOTHESIS', value: item.hypothesis },
+            { label: 'METHODOLOGY', value: item.methodology },
+            { label: 'KEY FINDINGS', value: item.findings }
+          ];
+
+          blocks.forEach(b => {
+            const box = document.createElement('div');
+            const lbl = document.createElement('span');
+            lbl.className = 'block text-[10px] font-mono-editorial uppercase text-[#696969] mb-1';
+            lbl.textContent = b.label;
+            const val = document.createElement('p');
+            val.className = 'text-sm text-[#A0A0A0] leading-relaxed';
+            val.textContent = b.value;
+            box.appendChild(lbl);
+            box.appendChild(val);
+            gridSpecs.appendChild(box);
+          });
+
+          left.appendChild(tag);
+          left.appendChild(title);
+          left.appendChild(gridSpecs);
+
+          if (item.link) {
+            const link = document.createElement('a');
+            link.href = item.link;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'inline-block pt-2 text-xs font-mono-editorial uppercase text-white underline underline-offset-4 hover:text-[#FF315A]';
+            link.textContent = 'READ FULL PAPER / ATTACHMENT ↗';
+            left.appendChild(link);
+          }
+
+          const right = document.createElement('div');
+          right.className = 'lg:col-span-4 flex items-center';
+          const frame = document.createElement('div');
+          frame.className = 'w-full aspect-[4/3] border border-[#303030] bg-[#111111] overflow-hidden';
+          const img = document.createElement('img');
+          img.alt = item.title;
+          img.className = 'w-full h-full object-cover';
+          resolveImageSource(item.image, img);
+          frame.appendChild(img);
+          right.appendChild(frame);
+
+          article.appendChild(left);
+          article.appendChild(right);
+          container.appendChild(article);
+        });
+      }
+
+      function renderActivitiesSection() {
+        const grid = document.getElementById('activities-grid');
+        grid.textContent = '';
+
+        portfolioData.activities.forEach((act, idx) => {
+          const card = document.createElement('article');
+          card.className = 'border border-[#303030] bg-[#111111] overflow-hidden flex flex-col reveal-on-scroll';
+
+          const media = document.createElement('div');
+          media.className = 'aspect-[16/10] bg-[#1B1B1B] overflow-hidden border-b border-[#303030]';
+          const img = document.createElement('img');
+          img.alt = act.title;
+          img.className = 'w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500';
+          resolveImageSource(act.image, img);
+          media.appendChild(img);
+
+          const content = document.createElement('div');
+          content.className = 'p-6 space-y-2';
+          const num = document.createElement('span');
+          num.className = 'text-[10px] font-mono-editorial uppercase text-[#557BFF]';
+          num.textContent = `PURSUIT 0${idx + 1}`;
+          const title = document.createElement('h3');
+          title.className = 'text-xl font-bold text-white';
+          title.textContent = act.title;
+          const desc = document.createElement('p');
+          desc.className = 'text-sm text-[#A0A0A0] leading-relaxed';
+          desc.textContent = act.description;
+
+          content.appendChild(num);
+          content.appendChild(title);
+          content.appendChild(desc);
+
+          card.appendChild(media);
+          card.appendChild(content);
+          grid.appendChild(card);
+        });
+      }
+
+      /* ======================================================================
+         7. PROJECT DETAIL MODAL INTERACTIONS
+         ====================================================================== */
+      function openProjectModal(project) {
+        const modal = document.getElementById('project-detail-modal');
+        document.getElementById('modal-project-meta').textContent = `${project.category} — ${project.year}`;
+        document.getElementById('modal-project-title').textContent = project.title;
+        document.getElementById('modal-project-summary').textContent = project.shortDescription;
+        document.getElementById('modal-project-objectives').textContent = project.objectives || 'Not specified.';
+        document.getElementById('modal-project-methodology').textContent = project.methodology || 'Not specified.';
+        document.getElementById('modal-project-results').textContent = project.results || 'Not specified.';
+        document.getElementById('modal-project-full').textContent = project.fullDescription || project.shortDescription;
+
+        resolveImageSource(project.coverImage, document.getElementById('modal-project-cover'));
+
+        const techContainer = document.getElementById('modal-project-tech');
+        techContainer.textContent = '';
+        (project.technologies || []).forEach(t => {
+          const pill = document.createElement('span');
+          pill.className = 'px-3 py-1 bg-[#080808] border border-[#303030] text-[11px] font-mono-editorial uppercase text-white';
+          pill.textContent = t;
+          techContainer.appendChild(pill);
+        });
+
+        const galleryWrap = document.getElementById('modal-project-gallery-wrap');
+        const galleryGrid = document.getElementById('modal-project-gallery');
+        galleryGrid.textContent = '';
+        if (project.gallery && project.gallery.length > 0) {
+          galleryWrap.classList.remove('hidden');
+          project.gallery.forEach(src => {
+            const box = document.createElement('div');
+            box.className = 'aspect-[16/10] border border-[#303030] overflow-hidden bg-[#080808]';
+            const img = document.createElement('img');
+            img.alt = project.title + ' gallery visual';
+            img.className = 'w-full h-full object-cover';
+            resolveImageSource(src, img);
+            box.appendChild(img);
+            galleryGrid.appendChild(box);
+          });
+        } else {
+          galleryWrap.classList.add('hidden');
+        }
+
+        const linkWrap = document.getElementById('modal-project-link-wrap');
+        const linkEl = document.getElementById('modal-project-link');
+        if (project.externalUrl && project.externalUrl.trim() !== '') {
+          linkWrap.classList.remove('hidden');
+          linkEl.href = project.externalUrl;
+        } else {
+          linkWrap.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        const modal = document.getElementById('project-detail-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      /* ======================================================================
+         8. HASH ROUTING & ADMINISTRATOR AUTHENTICATION
+         ====================================================================== */
+      function isAuthenticated() {
+        return sessionStorage.getItem(ADMIN_CONFIG.sessionKey) === 'true';
+      }
+
+      function handleRouteChange() {
+        const hash = window.location.hash || '';
+        const publicApp = document.getElementById('public-app');
+        const adminApp = document.getElementById('admin-app');
+        const loginScreen = document.getElementById('admin-login-screen');
+        const workspace = document.getElementById('admin-workspace');
+
+        if (hash.startsWith('#admin')) {
+          publicApp.classList.add('hidden');
+          adminApp.classList.remove('hidden');
+          window.scrollTo(0, 0);
+
+          if (!isAuthenticated()) {
+            loginScreen.classList.remove('hidden');
+            workspace.classList.add('hidden');
+            if (hash !== '#admin') {
+              history.replaceState(null, '', '#admin');
+            }
+          } else {
+            loginScreen.classList.add('hidden');
+            workspace.classList.remove('hidden');
+            const subRoute = hash.replace('#admin', '').replace(/^\//, '') || 'dashboard';
+            renderAdminSection(subRoute);
+          }
+        } else {
+          adminApp.classList.add('hidden');
+          publicApp.classList.remove('hidden');
+        }
+      }
+
+      /* ======================================================================
+         9. ADMINISTRATOR CMS WORKSPACE RENDERERS
+         ====================================================================== */
+      function renderAdminSection(route) {
+        // Highlight active sidebar button
+        document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+          const btnRoute = btn.getAttribute('data-admin-route');
+          if (btnRoute === route) {
+            btn.className = 'admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase bg-[#FF315A] text-white font-semibold';
+          } else {
+            btn.className = 'admin-nav-btn w-full text-left px-3 py-2.5 font-mono-editorial uppercase text-[#A0A0A0] hover:text-white hover:bg-[#1B1B1B] transition-colors';
+          }
+        });
+
+        const container = document.getElementById('admin-content-area');
+        container.textContent = '';
+
+        switch (route) {
+          case 'dashboard': renderAdminDashboard(container); break;
+          case 'profile': renderAdminProfile(container); break;
+          case 'about': renderAdminAbout(container); break;
+          case 'academic': renderAdminAcademic(container); break;
+          case 'projects': renderAdminProjects(container); break;
+          case 'research': renderAdminResearch(container); break;
+          case 'skills': renderAdminSkills(container); break;
+          case 'achievements': renderAdminAchievements(container); break;
+          case 'gallery': renderAdminGallery(container); break;
+          case 'activities': renderAdminActivities(container); break;
+          case 'contact': renderAdminContact(container); break;
+          case 'settings': renderAdminSettings(container); break;
+          case 'backup': renderAdminBackup(container); break;
+          default: renderAdminDashboard(container);
+        }
+      }
+
+      function createAdminHeader(title, subtitle) {
+        const wrap = document.createElement('div');
+        wrap.className = 'pb-6 mb-8 border-b border-[#303030]';
+        const h1 = document.createElement('h1');
+        h1.className = 'text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-white mb-2';
+        h1.textContent = title;
+        const p = document.createElement('p');
+        p.className = 'text-xs sm:text-sm text-[#A0A0A0]';
+        p.textContent = subtitle;
+        wrap.appendChild(h1);
+        wrap.appendChild(p);
+        return wrap;
+      }
+
+      /* 9.1 Dashboard Overview */
+      function renderAdminDashboard(container) {
+        container.appendChild(createAdminHeader('CMS Dashboard', 'Overview of portfolio content blocks, media assets, and quick publishing actions.'));
+
+        const stats = [
+          { label: 'TOTAL PROJECTS', value: portfolioData.projects.length, color: '#FF315A' },
+          { label: 'ACADEMIC ENTRIES', value: portfolioData.academics.length, color: '#557BFF' },
+          { label: 'RESEARCH PAPERS', value: portfolioData.research.length, color: '#BDE8D2' },
+          { label: 'ACHIEVEMENTS', value: portfolioData.achievements.length, color: '#FFFFFF' },
+          { label: 'GALLERY ITEMS', value: portfolioData.gallery.length, color: '#FF315A' },
+          { label: 'LAST SAVED', value: new Date(portfolioData.lastSaved).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), color: '#A0A0A0' }
+        ];
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10';
+        stats.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'p-6 bg-[#111111] border border-[#303030]';
+          const lbl = document.createElement('span');
+          lbl.className = 'block text-[10px] font-mono-editorial uppercase text-[#696969] mb-2';
+          lbl.textContent = s.label;
+          const val = document.createElement('span');
+          val.className = 'text-3xl font-extrabold';
+          val.style.color = s.color;
+          val.textContent = s.value;
+          card.appendChild(lbl);
+          card.appendChild(val);
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+
+        // Quick Actions
+        const qaTitle = document.createElement('h2');
+        qaTitle.className = 'text-xs font-mono-editorial uppercase text-[#A0A0A0] mb-4';
+        qaTitle.textContent = 'QUICK WORKSPACE ACTIONS';
+        container.appendChild(qaTitle);
+
+        const qaGrid = document.createElement('div');
+        qaGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
+        const actions = [
+          { label: '+ ADD NEW PROJECT', route: 'projects' },
+          { label: '+ ADD ACHIEVEMENT', route: 'achievements' },
+          { label: '+ UPLOAD GALLERY IMAGE', route: 'gallery' },
+          { label: 'EDIT ABOUT ME', route: 'about' },
+          { label: 'MANAGE ACADEMIC HISTORY', route: 'academic' },
+          { label: 'CUSTOMIZE APPEARANCE', route: 'settings' }
+        ];
+        actions.forEach(act => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'p-4 bg-[#111111] border border-[#303030] text-left text-xs font-mono-editorial uppercase text-white hover:border-[#FF315A] transition-colors';
+          btn.textContent = act.label;
+          btn.addEventListener('click', () => {
+            window.location.hash = `#admin/${act.route}`;
+          });
+          qaGrid.appendChild(btn);
+        });
+        container.appendChild(qaGrid);
+      }
+
+      /* 9.2 Personal Profile & Hero Editor */
+      function renderAdminProfile(container) {
+        container.appendChild(createAdminHeader('Personal Information & Hero', 'Edit navigation branding, hero typography, location tags, and cinematic background image.'));
+
+        const form = document.createElement('form');
+        form.className = 'space-y-5 bg-[#111111] border border-[#303030] p-6 sm:p-8';
+
+        form.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">BRAND / STUDENT NAME</label>
+              <input id="cms-prof-name" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">AVAILABILITY BADGE</label>
+              <input id="cms-prof-badge" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">HERO LOCATION BAR</label>
+              <input id="cms-prof-loc" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">ACADEMIC LEVEL STATUS</label>
+              <input id="cms-prof-level" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">HERO TOP LABEL</label>
+            <input id="cms-hero-label" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">HERO MAIN HEADLINE (Use Enter for line break)</label>
+            <textarea id="cms-hero-headline" rows="2" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">HERO SUBTITLE</label>
+            <textarea id="cms-hero-subtitle" rows="2" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-end">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">HERO BACKGROUND IMAGE URL</label>
+              <input id="cms-hero-bg-url" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">OR UPLOAD HERO IMAGE (JPG/PNG/WEBP)</label>
+              <input id="cms-hero-bg-file" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-[#A0A0A0] file:mr-3 file:py-2.5 file:px-4 file:border-0 file:bg-[#303030] file:text-white">
+            </div>
+          </div>
+          <button type="submit" class="px-6 py-3.5 bg-[#FF315A] text-white text-xs font-bold tracking-[0.15em] uppercase hover:opacity-90">SAVE PROFILE &amp; HERO</button>
+        `;
+        container.appendChild(form);
+
+        document.getElementById('cms-prof-name').value = portfolioData.profile.name;
+        document.getElementById('cms-prof-badge').value = portfolioData.profile.availabilityBadge;
+        document.getElementById('cms-prof-loc').value = portfolioData.profile.location;
+        document.getElementById('cms-prof-level').value = portfolioData.profile.academicLevel;
+        document.getElementById('cms-hero-label').value = portfolioData.hero.topLabel;
+        document.getElementById('cms-hero-headline').value = portfolioData.hero.headline;
+        document.getElementById('cms-hero-subtitle').value = portfolioData.hero.subtitle;
+        document.getElementById('cms-hero-bg-url').value = portfolioData.hero.bgImage;
+
+        document.getElementById('cms-hero-bg-file').addEventListener('change', async (e) => {
+          try {
+            const { ref } = await handleFileUploadToDB(e.target.files[0]);
+            document.getElementById('cms-hero-bg-url').value = ref;
+            showToast('Hero background uploaded to IndexedDB.', 'success');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          portfolioData.profile.name = document.getElementById('cms-prof-name').value.trim();
+          portfolioData.profile.availabilityBadge = document.getElementById('cms-prof-badge').value.trim();
+          portfolioData.profile.location = document.getElementById('cms-prof-loc').value.trim();
+          portfolioData.profile.academicLevel = document.getElementById('cms-prof-level').value.trim();
+          portfolioData.hero.topLabel = document.getElementById('cms-hero-label').value.trim();
+          portfolioData.hero.headline = document.getElementById('cms-hero-headline').value;
+          portfolioData.hero.subtitle = document.getElementById('cms-hero-subtitle').value.trim();
+          portfolioData.hero.bgImage = document.getElementById('cms-hero-bg-url').value.trim();
+          savePortfolioData();
+        });
+      }
+
+      /* 9.3 About Me Editor */
+      function renderAdminAbout(container) {
+        container.appendChild(createAdminHeader('About Me Editor', 'Update student biography, academic institution metadata, and portrait photography.'));
+
+        const form = document.createElement('form');
+        form.className = 'space-y-5 bg-[#111111] border border-[#303030] p-6 sm:p-8';
+        form.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">FULL NAME</label>
+              <input id="cms-about-name" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">CITY, COUNTRY</label>
+              <input id="cms-about-loc" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">SCHOOL / INSTITUTION</label>
+              <input id="cms-about-edu" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">GRADE / ACADEMIC YEAR</label>
+              <input id="cms-about-lvl" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">DISCIPLINARY INTERESTS</label>
+            <input id="cms-about-int" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">EDITORIAL LEAD STATEMENT</label>
+            <textarea id="cms-about-lead" rows="2" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">FULL BIOGRAPHY</label>
+            <textarea id="cms-about-bio" rows="6" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-end">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">PORTRAIT IMAGE URL / IDB REF</label>
+              <input id="cms-about-photo-url" type="text" class="w-full px-4 py-3 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">UPLOAD PORTRAIT PHOTO</label>
+              <input id="cms-about-photo-file" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-[#A0A0A0] file:mr-3 file:py-2.5 file:px-4 file:border-0 file:bg-[#303030] file:text-white">
+            </div>
+          </div>
+          <button type="submit" class="px-6 py-3.5 bg-[#FF315A] text-white text-xs font-bold tracking-[0.15em] uppercase">SAVE ABOUT SECTION</button>
+        `;
+        container.appendChild(form);
+
+        document.getElementById('cms-about-name').value = portfolioData.about.fullName;
+        document.getElementById('cms-about-loc').value = portfolioData.about.location;
+        document.getElementById('cms-about-edu').value = portfolioData.about.education;
+        document.getElementById('cms-about-lvl').value = portfolioData.about.academicLevel;
+        document.getElementById('cms-about-int').value = portfolioData.about.interests;
+        document.getElementById('cms-about-lead').value = portfolioData.about.leadStatement;
+        document.getElementById('cms-about-bio').value = portfolioData.about.biography;
+        document.getElementById('cms-about-photo-url').value = portfolioData.about.photo;
+
+        document.getElementById('cms-about-photo-file').addEventListener('change', async (e) => {
+          try {
+            const { ref } = await handleFileUploadToDB(e.target.files[0]);
+            document.getElementById('cms-about-photo-url').value = ref;
+            showToast('Portrait uploaded.', 'success');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          portfolioData.about.fullName = document.getElementById('cms-about-name').value.trim();
+          portfolioData.about.location = document.getElementById('cms-about-loc').value.trim();
+          portfolioData.about.education = document.getElementById('cms-about-edu').value.trim();
+          portfolioData.about.academicLevel = document.getElementById('cms-about-lvl').value.trim();
+          portfolioData.about.interests = document.getElementById('cms-about-int').value.trim();
+          portfolioData.about.leadStatement = document.getElementById('cms-about-lead').value.trim();
+          portfolioData.about.biography = document.getElementById('cms-about-bio').value;
+          portfolioData.about.photo = document.getElementById('cms-about-photo-url').value.trim();
+          savePortfolioData();
+        });
+      }
+
+      /* 9.4 Academic Journey Editor */
+      function renderAdminAcademic(container) {
+        container.appendChild(createAdminHeader('Academic History', 'Add, edit, reorder, or remove educational milestones.'));
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'mb-6 px-5 py-3 bg-white text-[#080808] text-xs font-bold tracking-[0.14em] uppercase hover:bg-[#FF315A] hover:text-white transition-colors';
+        addBtn.textContent = '+ ADD ACADEMIC ENTRY';
+        addBtn.addEventListener('click', () => {
+          portfolioData.academics.push({
+            id: 'acad-' + Date.now(),
+            year: '2027–2028',
+            institution: 'New Academic Institution',
+            qualification: 'Qualification / Programme',
+            subjects: 'Core Subjects',
+            description: 'Description of academic focus and coursework.',
+            image: ''
+          });
+          savePortfolioData();
+          renderAdminSection('academic');
+        });
+        container.appendChild(addBtn);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-6';
+
+        portfolioData.academics.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-6 bg-[#111111] border border-[#303030] space-y-4';
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between border-b border-[#303030] pb-3">
+              <span class="text-xs font-mono-editorial uppercase text-[#557BFF]">ENTRY 0${idx + 1}</span>
+              <div class="flex gap-2">
+                <button type="button" class="move-up px-2.5 py-1 border border-[#303030] text-[10px] uppercase">↑</button>
+                <button type="button" class="move-down px-2.5 py-1 border border-[#303030] text-[10px] uppercase">↓</button>
+                <button type="button" class="del-btn px-2.5 py-1 bg-[#1B1B1B] text-[#FF315A] text-[10px] uppercase">DELETE</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input data-field="year" type="text" placeholder="Academic Year" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input data-field="institution" type="text" placeholder="Institution" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input data-field="qualification" type="text" placeholder="Qualification" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input data-field="subjects" type="text" placeholder="Subjects" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <textarea data-field="description" rows="2" placeholder="Description" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <input data-field="image" type="text" placeholder="Image URL or idb:// reference" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input type="file" accept=".jpg,.jpeg,.png,.webp" class="acad-file text-xs text-[#A0A0A0]">
+            </div>
+          `;
+
+          card.querySelector('[data-field="year"]').value = item.year;
+          card.querySelector('[data-field="institution"]').value = item.institution;
+          card.querySelector('[data-field="qualification"]').value = item.qualification;
+          card.querySelector('[data-field="subjects"]').value = item.subjects;
+          card.querySelector('[data-field="description"]').value = item.description;
+          card.querySelector('[data-field="image"]').value = item.image || '';
+
+          card.querySelectorAll('[data-field]').forEach(input => {
+            input.addEventListener('change', (e) => {
+              item[e.target.getAttribute('data-field')] = e.target.value;
+              savePortfolioData();
+            });
+          });
+
+          card.querySelector('.acad-file').addEventListener('change', async (e) => {
+            try {
+              const { ref } = await handleFileUploadToDB(e.target.files[0]);
+              item.image = ref;
+              card.querySelector('[data-field="image"]').value = ref;
+              savePortfolioData();
+            } catch (err) {
+              showToast(err.message, 'error');
+            }
+          });
+
+          card.querySelector('.move-up').addEventListener('click', () => {
+            if (idx > 0) {
+              [portfolioData.academics[idx - 1], portfolioData.academics[idx]] = [portfolioData.academics[idx], portfolioData.academics[idx - 1]];
+              savePortfolioData();
+              renderAdminSection('academic');
+            }
+          });
+
+          card.querySelector('.move-down').addEventListener('click', () => {
+            if (idx < portfolioData.academics.length - 1) {
+              [portfolioData.academics[idx + 1], portfolioData.academics[idx]] = [portfolioData.academics[idx], portfolioData.academics[idx + 1]];
+              savePortfolioData();
+              renderAdminSection('academic');
+            }
+          });
+
+          card.querySelector('.del-btn').addEventListener('click', async () => {
+            const confirmed = await showConfirmDialog('Delete Academic Entry', `Remove "${item.institution}"?`);
+            if (confirmed) {
+              portfolioData.academics.splice(idx, 1);
+              savePortfolioData();
+              renderAdminSection('academic');
+            }
+          });
+
+          list.appendChild(card);
+        });
+
+        container.appendChild(list);
+      }
+
+      /* 9.5 Dedicated Project Editor */
+      function renderAdminProjects(container, editingProjectId = null) {
+        container.appendChild(createAdminHeader('Selected Works & Project Editor', 'Create, edit, publish/unpublish, reorder, and delete portfolio case studies.'));
+
+        // If editing or creating a project, show full dedicated Project Editor form
+        if (editingProjectId) {
+          const isNew = editingProjectId === 'NEW';
+          const proj = isNew
+            ? {
+                id: 'proj-' + Date.now(),
+                title: '',
+                category: 'ENGINEERING',
+                year: '2026',
+                published: true,
+                themeStyle: 'dark',
+                shortDescription: '',
+                fullDescription: '',
+                objectives: '',
+                methodology: '',
+                results: '',
+                technologies: [],
+                coverImage: '',
+                gallery: [],
+                externalUrl: ''
+              }
+            : portfolioData.projects.find(p => p.id === editingProjectId);
+
+          if (!proj) {
+            renderAdminProjects(container, null);
+            return;
+          }
+
+          const form = document.createElement('form');
+          form.className = 'bg-[#111111] border border-[#303030] p-6 sm:p-8 space-y-5';
+          form.innerHTML = `
+            <div class="flex items-center justify-between border-b border-[#303030] pb-4">
+              <h2 class="text-lg font-bold uppercase text-white">${isNew ? 'CREATE NEW PROJECT' : 'EDIT PROJECT'}</h2>
+              <button type="button" id="proj-cancel-btn" class="px-3 py-1.5 border border-[#303030] text-xs font-mono-editorial uppercase text-[#A0A0A0] hover:text-white">← BACK TO LIST</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">PROJECT TITLE *</label>
+                <input id="pe-title" required type="text" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">YEAR</label>
+                <input id="pe-year" type="text" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">CATEGORY</label>
+                <input id="pe-category" type="text" placeholder="SCIENCE / ENGINEERING / DESIGN" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">CARD PANEL STYLE</label>
+                <select id="pe-theme" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+                  <option value="dark">Charcoal Dark (#111111)</option>
+                  <option value="light">Editorial Off-White (#F2F2F0)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">PUBLICATION STATUS</label>
+                <select id="pe-published" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+                  <option value="true">Published (Visible)</option>
+                  <option value="false">Draft (Hidden)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">SHORT SUMMARY (Card Preview)</label>
+              <textarea id="pe-short" rows="2" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">FULL CASE STUDY DESCRIPTION</label>
+              <textarea id="pe-full" rows="4" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#FF315A] mb-1">OBJECTIVES</label>
+                <textarea id="pe-obj" rows="3" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#557BFF] mb-1">METHODOLOGY</label>
+                <textarea id="pe-meth" rows="3" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#BDE8D2] mb-1">RESULTS &amp; FINDINGS</label>
+                <textarea id="pe-res" rows="3" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">TECHNOLOGIES / SUBJECTS (Comma-separated)</label>
+                <input id="pe-tech" type="text" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">EXTERNAL PROJECT URL (Optional)</label>
+                <input id="pe-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">COVER IMAGE URL / IDB REF</label>
+                <input id="pe-cover" type="text" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">UPLOAD COVER IMAGE</label>
+                <input id="pe-cover-file" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-[#A0A0A0]">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">ADDITIONAL GALLERY IMAGES (One URL or idb:// per line)</label>
+              <textarea id="pe-gallery" rows="2" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-[#303030]">
+              <button type="submit" class="px-6 py-3 bg-[#FF315A] text-white text-xs font-bold uppercase tracking-widest">SAVE PROJECT</button>
+              <button type="button" id="pe-preview-btn" class="px-5 py-3 border border-[#303030] text-xs font-mono-editorial uppercase text-white hover:border-white">PREVIEW MODAL</button>
+            </div>
+          `;
+          container.appendChild(form);
+
+          // Populate fields
+          document.getElementById('pe-title').value = proj.title;
+          document.getElementById('pe-year').value = proj.year;
+          document.getElementById('pe-category').value = proj.category;
+          document.getElementById('pe-theme').value = proj.themeStyle || 'dark';
+          document.getElementById('pe-published').value = String(proj.published !== false);
+          document.getElementById('pe-short').value = proj.shortDescription;
+          document.getElementById('pe-full').value = proj.fullDescription;
+          document.getElementById('pe-obj').value = proj.objectives;
+          document.getElementById('pe-meth').value = proj.methodology;
+          document.getElementById('pe-res').value = proj.results;
+          document.getElementById('pe-tech').value = (proj.technologies || []).join(', ');
+          document.getElementById('pe-url').value = proj.externalUrl || '';
+          document.getElementById('pe-cover').value = proj.coverImage || '';
+          document.getElementById('pe-gallery').value = (proj.gallery || []).join('\n');
+
+          document.getElementById('pe-cover-file').addEventListener('change', async (e) => {
+            try {
+              const { ref } = await handleFileUploadToDB(e.target.files[0]);
+              document.getElementById('pe-cover').value = ref;
+              showToast('Cover image uploaded.', 'success');
+            } catch (err) {
+              showToast(err.message, 'error');
+            }
+          });
+
+          const gatherFormValues = () => ({
+            ...proj,
+            title: document.getElementById('pe-title').value.trim() || 'Untitled Project',
+            year: document.getElementById('pe-year').value.trim() || '2026',
+            category: (document.getElementById('pe-category').value.trim() || 'PROJECT').toUpperCase(),
+            themeStyle: document.getElementById('pe-theme').value,
+            published: document.getElementById('pe-published').value === 'true',
+            shortDescription: document.getElementById('pe-short').value.trim(),
+            fullDescription: document.getElementById('pe-full').value.trim(),
+            objectives: document.getElementById('pe-obj').value.trim(),
+            methodology: document.getElementById('pe-meth').value.trim(),
+            results: document.getElementById('pe-res').value.trim(),
+            technologies: document.getElementById('pe-tech').value.split(',').map(s => s.trim()).filter(Boolean),
+            externalUrl: document.getElementById('pe-url').value.trim(),
+            coverImage: document.getElementById('pe-cover').value.trim(),
+            gallery: document.getElementById('pe-gallery').value.split('\n').map(s => s.trim()).filter(Boolean)
+          });
+
+          document.getElementById('proj-cancel-btn').addEventListener('click', () => {
+            container.textContent = '';
+            renderAdminProjects(container, null);
+          });
+
+          document.getElementById('pe-preview-btn').addEventListener('click', () => {
+            openProjectModal(gatherFormValues());
+          });
+
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const updated = gatherFormValues();
+            if (isNew) {
+              portfolioData.projects.unshift(updated);
+            } else {
+              const index = portfolioData.projects.findIndex(p => p.id === proj.id);
+              if (index !== -1) portfolioData.projects[index] = updated;
+            }
+            savePortfolioData();
+            container.textContent = '';
+            renderAdminProjects(container, null);
+          });
+
+          return;
+        }
+
+        // Project List View
+        const newBtn = document.createElement('button');
+        newBtn.type = 'button';
+        newBtn.className = 'mb-6 px-5 py-3 bg-[#FF315A] text-white text-xs font-bold tracking-[0.14em] uppercase hover:opacity-90';
+        newBtn.textContent = '+ CREATE NEW PROJECT';
+        newBtn.addEventListener('click', () => {
+          container.textContent = '';
+          renderAdminProjects(container, 'NEW');
+        });
+        container.appendChild(newBtn);
+
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-[#303030] border border-[#303030] bg-[#111111]';
+
+        portfolioData.projects.forEach((proj, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+          const info = document.createElement('div');
+          const statusBadge = proj.published !== false
+            ? '<span class="text-[#BDE8D2]">PUBLISHED</span>'
+            : '<span class="text-[#696969]">DRAFT</span>';
+          info.innerHTML = `
+            <div class="text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">
+              ${proj.category} · ${proj.year} · ${statusBadge}
+            </div>
+            <div class="text-base font-bold text-white">${proj.title}</div>
+          `;
+
+          const actions = document.createElement('div');
+          actions.className = 'flex flex-wrap items-center gap-2';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'px-2.5 py-1.5 border border-[#303030] text-xs text-white';
+          upBtn.textContent = '↑';
+          upBtn.addEventListener('click', () => {
+            if (idx > 0) {
+              [portfolioData.projects[idx - 1], portfolioData.projects[idx]] = [portfolioData.projects[idx], portfolioData.projects[idx - 1]];
+              savePortfolioData();
+              container.textContent = '';
+              renderAdminProjects(container, null);
+            }
+          });
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'px-2.5 py-1.5 border border-[#303030] text-xs text-white';
+          downBtn.textContent = '↓';
+          downBtn.addEventListener('click', () => {
+            if (idx < portfolioData.projects.length - 1) {
+              [portfolioData.projects[idx + 1], portfolioData.projects[idx]] = [portfolioData.projects[idx], portfolioData.projects[idx + 1]];
+              savePortfolioData();
+              container.textContent = '';
+              renderAdminProjects(container, null);
+            }
+          });
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'px-3.5 py-1.5 bg-white text-[#080808] text-xs font-bold uppercase';
+          editBtn.textContent = 'EDIT';
+          editBtn.addEventListener('click', () => {
+            container.textContent = '';
+            renderAdminProjects(container, proj.id);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-3 py-1.5 bg-[#1B1B1B] text-[#FF315A] text-xs uppercase';
+          delBtn.textContent = 'DELETE';
+          delBtn.addEventListener('click', async () => {
+            const ok = await showConfirmDialog('Delete Project', `Permanently delete "${proj.title}"?`);
+            if (ok) {
+              portfolioData.projects.splice(idx, 1);
+              savePortfolioData();
+              container.textContent = '';
+              renderAdminProjects(container, null);
+            }
+          });
+
+          actions.appendChild(upBtn);
+          actions.appendChild(downBtn);
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+
+          row.appendChild(info);
+          row.appendChild(actions);
+          list.appendChild(row);
+        });
+
+        container.appendChild(list);
+      }
+
+      /* 9.6 Research & Experiments Editor */
+      function renderAdminResearch(container) {
+        container.appendChild(createAdminHeader('Research & Experiments', 'Document scientific inquiries, hypotheses, methodologies, and empirical results.'));
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'mb-6 px-5 py-3 bg-white text-[#080808] text-xs font-bold uppercase tracking-widest';
+        addBtn.textContent = '+ ADD RESEARCH ENTRY';
+        addBtn.addEventListener('click', () => {
+          portfolioData.research.push({
+            id: 'res-' + Date.now(),
+            title: 'New Scientific Investigation',
+            subject: 'PHYSICS / ENGINEERING',
+            question: 'Research question...',
+            hypothesis: 'Initial hypothesis...',
+            methodology: 'Experimental procedure...',
+            findings: 'Observed findings...',
+            image: '',
+            link: ''
+          });
+          savePortfolioData();
+          renderAdminSection('research');
+        });
+        container.appendChild(addBtn);
+
+        portfolioData.research.forEach((res, idx) => {
+          const card = document.createElement('div');
+          card.className = 'mb-6 p-6 bg-[#111111] border border-[#303030] space-y-4';
+          card.innerHTML = `
+            <div class="flex justify-between items-center border-b border-[#303030] pb-2">
+              <span class="text-xs font-mono-editorial text-[#FF315A]">INVESTIGATION 0${idx + 1}</span>
+              <button type="button" class="del-res text-xs text-[#FF315A] uppercase">DELETE</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input data-f="title" type="text" placeholder="Research Title" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input data-f="subject" type="text" placeholder="Subject" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <textarea data-f="question" rows="2" placeholder="Research Question" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            <textarea data-f="hypothesis" rows="2" placeholder="Hypothesis" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            <textarea data-f="methodology" rows="2" placeholder="Methodology" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            <textarea data-f="findings" rows="2" placeholder="Findings" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input data-f="image" type="text" placeholder="Graph / Image URL" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input data-f="link" type="text" placeholder="PDF / External Link" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+          `;
+          ['title', 'subject', 'question', 'hypothesis', 'methodology', 'findings', 'image', 'link'].forEach(f => {
+            const el = card.querySelector(`[data-f="${f}"]`);
+            el.value = res[f] || '';
+            el.addEventListener('change', (e) => {
+              res[f] = e.target.value;
+              savePortfolioData();
+            });
+          });
+          card.querySelector('.del-res').addEventListener('click', async () => {
+            if (await showConfirmDialog('Delete Research', `Remove "${res.title}"?`)) {
+              portfolioData.research.splice(idx, 1);
+              savePortfolioData();
+              renderAdminSection('research');
+            }
+          });
+          container.appendChild(card);
+        });
+      }
+
+      /* 9.7 Skills Editor */
+      function renderAdminSkills(container) {
+        container.appendChild(createAdminHeader('Skills & Competencies', 'Edit skill categories and items (one skill per line).'));
+
+        const addCatBtn = document.createElement('button');
+        addCatBtn.type = 'button';
+        addCatBtn.className = 'mb-6 px-5 py-3 bg-white text-[#080808] text-xs font-bold uppercase tracking-widest';
+        addCatBtn.textContent = '+ ADD SKILL CATEGORY';
+        addCatBtn.addEventListener('click', () => {
+          portfolioData.skills.push({ id: 'skill-' + Date.now(), category: 'NEW CATEGORY', items: ['Skill Item 1'] });
+          savePortfolioData();
+          renderAdminSection('skills');
+        });
+        container.appendChild(addCatBtn);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+
+        portfolioData.skills.forEach((group, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-6 bg-[#111111] border border-[#303030] space-y-4';
+          card.innerHTML = `
+            <div class="flex justify-between items-center">
+              <input type="text" class="cat-name px-3 py-2 bg-[#080808] border border-[#303030] text-xs font-mono-editorial uppercase text-white font-bold">
+              <button type="button" class="del-cat text-xs text-[#FF315A] uppercase">DELETE</button>
+            </div>
+            <textarea rows="5" class="cat-items w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+          `;
+          const nameInput = card.querySelector('.cat-name');
+          const itemsArea = card.querySelector('.cat-items');
+          nameInput.value = group.category;
+          itemsArea.value = group.items.join('\n');
+
+          nameInput.addEventListener('change', (e) => {
+            group.category = e.target.value.trim().toUpperCase();
+            savePortfolioData();
+          });
+          itemsArea.addEventListener('change', (e) => {
+            group.items = e.target.value.split('\n').map(s => s.trim()).filter(Boolean);
+            savePortfolioData();
+          });
+          card.querySelector('.del-cat').addEventListener('click', async () => {
+            if (await showConfirmDialog('Delete Skill Category', `Remove "${group.category}"?`)) {
+              portfolioData.skills.splice(idx, 1);
+              savePortfolioData();
+              renderAdminSection('skills');
+            }
+          });
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+      }
+
+      /* 9.8 Achievements Editor */
+      function renderAdminAchievements(container) {
+        container.appendChild(createAdminHeader('Achievements & Certifications', 'Manage awards, competition milestones, and verification links.'));
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'mb-6 px-5 py-3 bg-white text-[#080808] text-xs font-bold uppercase tracking-widest';
+        addBtn.textContent = '+ ADD ACHIEVEMENT';
+        addBtn.addEventListener('click', () => {
+          portfolioData.achievements.push({
+            id: 'ach-' + Date.now(),
+            title: 'New Achievement / Certification',
+            organization: 'Issuing Organization',
+            date: '2026',
+            description: 'Details of recognition.',
+            image: '',
+            url: ''
+          });
+          savePortfolioData();
+          renderAdminSection('achievements');
+        });
+        container.appendChild(addBtn);
+
+        portfolioData.achievements.forEach((ach, idx) => {
+          const card = document.createElement('div');
+          card.className = 'mb-6 p-6 bg-[#111111] border border-[#303030] space-y-4';
+          card.innerHTML = `
+            <div class="flex justify-between items-center border-b border-[#303030] pb-2">
+              <span class="text-xs font-mono-editorial text-[#BDE8D2]">MILESTONE 0${idx + 1}</span>
+              <button type="button" class="del-ach text-xs text-[#FF315A] uppercase">DELETE</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <input data-f="title" type="text" placeholder="Title" class="sm:col-span-2 px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input data-f="date" type="text" placeholder="Date" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input data-f="organization" type="text" placeholder="Issuing Organization" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input data-f="url" type="text" placeholder="Verification URL (Optional)" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <textarea data-f="description" rows="2" placeholder="Description" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <input data-f="image" type="text" placeholder="Certificate Image URL / idb://" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input type="file" accept=".jpg,.jpeg,.png,.webp" class="ach-file text-xs text-[#A0A0A0]">
+            </div>
+          `;
+          ['title', 'date', 'organization', 'url', 'description', 'image'].forEach(f => {
+            const el = card.querySelector(`[data-f="${f}"]`);
+            el.value = ach[f] || '';
+            el.addEventListener('change', (e) => {
+              ach[f] = e.target.value;
+              savePortfolioData();
+            });
+          });
+          card.querySelector('.ach-file').addEventListener('change', async (e) => {
+            try {
+              const { ref } = await handleFileUploadToDB(e.target.files[0]);
+              ach.image = ref;
+              card.querySelector('[data-f="image"]').value = ref;
+              savePortfolioData();
+            } catch (err) {
+              showToast(err.message, 'error');
+            }
+          });
+          card.querySelector('.del-ach').addEventListener('click', async () => {
+            if (await showConfirmDialog('Delete Achievement', `Remove "${ach.title}"?`)) {
+              portfolioData.achievements.splice(idx, 1);
+              savePortfolioData();
+              renderAdminSection('achievements');
+            }
+          });
+          container.appendChild(card);
+        });
+      }
+
+      /* 9.9 Media & Image Gallery Manager (IndexedDB + FileReader) */
+      async function renderAdminGallery(container) {
+        container.appendChild(createAdminHeader('Media & Image Manager', 'Upload images (JPG, PNG, WEBP) to persistent IndexedDB storage, copy idb:// references, or manage gallery entries.'));
+
+        const uploadBox = document.createElement('div');
+        uploadBox.className = 'p-6 bg-[#111111] border border-[#303030] mb-8 space-y-4';
+        uploadBox.innerHTML = `
+          <h2 class="text-xs font-mono-editorial uppercase text-white">UPLOAD NEW VISUAL ASSET</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">IMAGE TITLE</label>
+              <input id="gal-new-title" type="text" placeholder="e.g., Prototype Schematic" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">CAPTION</label>
+              <input id="gal-new-caption" type="text" placeholder="Short description" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">SELECT FILE (JPG/PNG/WEBP)</label>
+              <input id="gal-new-file" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-[#A0A0A0]">
+            </div>
+          </div>
+        `;
+        container.appendChild(uploadBox);
+
+        document.getElementById('gal-new-file').addEventListener('change', async (e) => {
+          try {
+            const file = e.target.files[0];
+            const { ref } = await handleFileUploadToDB(file);
+            const title = document.getElementById('gal-new-title').value.trim() || file.name;
+            const caption = document.getElementById('gal-new-caption').value.trim() || 'Uploaded visual asset';
+            portfolioData.gallery.unshift({
+              id: 'gal-' + Date.now(),
+              title,
+              caption,
+              image: ref
+            });
+            savePortfolioData();
+            renderAdminSection('gallery');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+
+        // Display Gallery Items
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6';
+
+        portfolioData.gallery.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'bg-[#111111] border border-[#303030] overflow-hidden flex flex-col';
+
+          const media = document.createElement('div');
+          media.className = 'aspect-[16/10] bg-[#080808] border-b border-[#303030] overflow-hidden';
+          const img = document.createElement('img');
+          img.alt = item.title;
+          img.className = 'w-full h-full object-cover';
+          resolveImageSource(item.image, img);
+          media.appendChild(img);
+
+          const body = document.createElement('div');
+          body.className = 'p-4 space-y-2 flex-1 flex flex-col justify-between';
+          body.innerHTML = `
+            <div>
+              <div class="text-sm font-bold text-white">${item.title}</div>
+              <div class="text-xs text-[#A0A0A0] mb-2">${item.caption}</div>
+              <code class="block text-[10px] text-[#BDE8D2] bg-[#080808] p-1.5 border border-[#303030] truncate">${item.image}</code>
+            </div>
+            <div class="flex gap-2 pt-3">
+              <button type="button" class="copy-ref flex-1 py-1.5 border border-[#303030] text-[10px] font-mono-editorial uppercase text-white hover:border-white">COPY REF</button>
+              <button type="button" class="del-gal px-3 py-1.5 bg-[#1B1B1B] text-[#FF315A] text-[10px] font-mono-editorial uppercase">DELETE</button>
+            </div>
+          `;
+
+          body.querySelector('.copy-ref').addEventListener('click', () => {
+            copyTextToClipboard(item.image);
+          });
+
+          body.querySelector('.del-gal').addEventListener('click', async () => {
+            if (await showConfirmDialog('Delete Media Item', `Remove "${item.title}"?`)) {
+              if (item.image.startsWith('idb://')) {
+                await MediaDB.deleteImage(item.image.replace('idb://', ''));
+              }
+              portfolioData.gallery.splice(idx, 1);
+              savePortfolioData();
+              renderAdminSection('gallery');
+            }
+          });
+
+          card.appendChild(media);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+      }
+
+      /* 9.10 Extracurricular Activities Editor */
+      function renderAdminActivities(container) {
+        container.appendChild(createAdminHeader('Beyond the Classroom', 'Edit personal pursuits, athletics, and extracurricular initiatives.'));
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'mb-6 px-5 py-3 bg-white text-[#080808] text-xs font-bold uppercase tracking-widest';
+        addBtn.textContent = '+ ADD ACTIVITY';
+        addBtn.addEventListener('click', () => {
+          portfolioData.activities.push({
+            id: 'act-' + Date.now(),
+            title: 'New Pursuit',
+            description: 'Description of personal activity or discipline.',
+            image: ''
+          });
+          savePortfolioData();
+          renderAdminSection('activities');
+        });
+        container.appendChild(addBtn);
+
+        portfolioData.activities.forEach((act, idx) => {
+          const card = document.createElement('div');
+          card.className = 'mb-5 p-6 bg-[#111111] border border-[#303030] space-y-4';
+          card.innerHTML = `
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-mono-editorial text-[#557BFF]">PURSUIT 0${idx + 1}</span>
+              <button type="button" class="del-act text-xs text-[#FF315A] uppercase">DELETE</button>
+            </div>
+            <input data-f="title" type="text" placeholder="Activity Title" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            <textarea data-f="description" rows="2" placeholder="Description" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <input data-f="image" type="text" placeholder="Image URL or idb://" class="px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+              <input type="file" accept=".jpg,.jpeg,.png,.webp" class="act-file text-xs text-[#A0A0A0]">
+            </div>
+          `;
+          ['title', 'description', 'image'].forEach(f => {
+            const el = card.querySelector(`[data-f="${f}"]`);
+            el.value = act[f] || '';
+            el.addEventListener('change', (e) => {
+              act[f] = e.target.value;
+              savePortfolioData();
+            });
+          });
+          card.querySelector('.act-file').addEventListener('change', async (e) => {
+            try {
+              const { ref } = await handleFileUploadToDB(e.target.files[0]);
+              act.image = ref;
+              card.querySelector('[data-f="image"]').value = ref;
+              savePortfolioData();
+            } catch (err) {
+              showToast(err.message, 'error');
+            }
+          });
+          card.querySelector('.del-act').addEventListener('click', async () => {
+            if (await showConfirmDialog('Delete Activity', `Remove "${act.title}"?`)) {
+              portfolioData.activities.splice(idx, 1);
+              savePortfolioData();
+              renderAdminSection('activities');
+            }
+          });
+          container.appendChild(card);
+        });
+      }
+
+      /* 9.11 Contact Information Editor */
+      function renderAdminContact(container) {
+        container.appendChild(createAdminHeader('Contact & Social Links', 'Configure email address and external academic/code profiles.'));
+
+        const form = document.createElement('form');
+        form.className = 'bg-[#111111] border border-[#303030] p-6 sm:p-8 space-y-5';
+        form.innerHTML = `
+          <div>
+            <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">CONTACT SECTION SUBTITLE</label>
+            <textarea id="cms-c-sub" rows="2" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">PRIMARY EMAIL</label>
+              <input id="cms-c-email" type="email" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">LINKEDIN URL</label>
+              <input id="cms-c-li" type="url" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">GITHUB URL</label>
+              <input id="cms-c-gh" type="url" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">INSTAGRAM URL</label>
+              <input id="cms-c-ig" type="url" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">OTHER PLATFORM LABEL</label>
+              <input id="cms-c-olbl" type="text" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">OTHER PLATFORM URL</label>
+              <input id="cms-c-ourl" type="url" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+            </div>
+          </div>
+          <button type="submit" class="px-6 py-3.5 bg-[#FF315A] text-white text-xs font-bold uppercase tracking-widest">SAVE CONTACT SETTINGS</button>
+        `;
+        container.appendChild(form);
+
+        document.getElementById('cms-c-sub').value = portfolioData.contact.subtitle;
+        document.getElementById('cms-c-email').value = portfolioData.contact.email;
+        document.getElementById('cms-c-li').value = portfolioData.contact.linkedin;
+        document.getElementById('cms-c-gh').value = portfolioData.contact.github;
+        document.getElementById('cms-c-ig').value = portfolioData.contact.instagram;
+        document.getElementById('cms-c-olbl').value = portfolioData.contact.otherLabel;
+        document.getElementById('cms-c-ourl').value = portfolioData.contact.otherUrl;
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          portfolioData.contact.subtitle = document.getElementById('cms-c-sub').value.trim();
+          portfolioData.contact.email = document.getElementById('cms-c-email').value.trim();
+          portfolioData.contact.linkedin = document.getElementById('cms-c-li').value.trim();
+          portfolioData.contact.github = document.getElementById('cms-c-gh').value.trim();
+          portfolioData.contact.instagram = document.getElementById('cms-c-ig').value.trim();
+          portfolioData.contact.otherLabel = document.getElementById('cms-c-olbl').value.trim();
+          portfolioData.contact.otherUrl = document.getElementById('cms-c-ourl').value.trim();
+          savePortfolioData();
+        });
+      }
+
+      /* 9.12 Website Appearance Editor */
+      function renderAdminSettings(container) {
+        container.appendChild(createAdminHeader('Website Appearance Editor', 'Customize palette tokens, typography families, and navigation labels.'));
+
+        const form = document.createElement('form');
+        form.className = 'bg-[#111111] border border-[#303030] p-6 sm:p-8 space-y-6';
+        form.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">MAIN BG</label>
+              <input id="app-bg-main" type="color" class="w-full h-11 bg-[#080808] border border-[#303030] cursor-pointer">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">SECONDARY BG</label>
+              <input id="app-bg-sec" type="color" class="w-full h-11 bg-[#080808] border border-[#303030] cursor-pointer">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">PRIMARY TEXT</label>
+              <input id="app-txt" type="color" class="w-full h-11 bg-[#080808] border border-[#303030] cursor-pointer">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">ACCENT COLOR</label>
+              <input id="app-acc" type="color" class="w-full h-11 bg-[#080808] border border-[#303030] cursor-pointer">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">PRIMARY FONT FAMILY</label>
+              <select id="app-font-1" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+                <option value="'Inter', 'Helvetica Neue', Arial, sans-serif">Inter / Helvetica Neue</option>
+                <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                <option value="'DM Sans', sans-serif">DM Sans</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1.5">SECONDARY MONO / LABEL FONT</label>
+              <select id="app-font-2" class="w-full px-3.5 py-2.5 bg-[#080808] border border-[#303030] text-sm text-white">
+                <option value="'Space Grotesk', 'DM Sans', sans-serif">Space Grotesk</option>
+                <option value="'DM Sans', sans-serif">DM Sans</option>
+                <option value="'Inter', sans-serif">Inter</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">NAV 01 LABEL</label>
+              <input id="app-nav-1" type="text" class="w-full px-3 py-2 bg-[#080808] border border-[#303030] text-xs text-white uppercase">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">NAV 02 LABEL</label>
+              <input id="app-nav-2" type="text" class="w-full px-3 py-2 bg-[#080808] border border-[#303030] text-xs text-white uppercase">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">NAV 03 LABEL</label>
+              <input id="app-nav-3" type="text" class="w-full px-3 py-2 bg-[#080808] border border-[#303030] text-xs text-white uppercase">
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-editorial uppercase text-[#A0A0A0] mb-1">NAV 04 LABEL</label>
+              <input id="app-nav-4" type="text" class="w-full px-3 py-2 bg-[#080808] border border-[#303030] text-xs text-white uppercase">
+            </div>
+          </div>
+
+          <button type="submit" class="px-6 py-3.5 bg-[#FF315A] text-white text-xs font-bold uppercase tracking-widest">APPLY APPEARANCE</button>
+        `;
+        container.appendChild(form);
+
+        const app = portfolioData.appearance;
+        document.getElementById('app-bg-main').value = app.bgMain;
+        document.getElementById('app-bg-sec').value = app.bgSecondary;
+        document.getElementById('app-txt').value = app.textPrimary;
+        document.getElementById('app-acc').value = app.accentColor;
+        document.getElementById('app-font-1').value = app.fontPrimary;
+        document.getElementById('app-font-2').value = app.fontSecondary;
+        document.getElementById('app-nav-1').value = app.navAbout;
+        document.getElementById('app-nav-2').value = app.navWork;
+        document.getElementById('app-nav-3').value = app.navAcademic;
+        document.getElementById('app-nav-4').value = app.navContact;
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          app.bgMain = document.getElementById('app-bg-main').value;
+          app.bgSecondary = document.getElementById('app-bg-sec').value;
+          app.textPrimary = document.getElementById('app-txt').value;
+          app.accentColor = document.getElementById('app-acc').value;
+          app.fontPrimary = document.getElementById('app-font-1').value;
+          app.fontSecondary = document.getElementById('app-font-2').value;
+          app.navAbout = document.getElementById('app-nav-1').value.trim().toUpperCase();
+          app.navWork = document.getElementById('app-nav-2').value.trim().toUpperCase();
+          app.navAcademic = document.getElementById('app-nav-3').value.trim().toUpperCase();
+          app.navContact = document.getElementById('app-nav-4').value.trim().toUpperCase();
+          savePortfolioData();
+        });
+      }
+
+      /* 9.13 Backup, Restore & Reset System */
+      function renderAdminBackup(container) {
+        container.appendChild(createAdminHeader('Backup & Restore', 'Export full JSON snapshots including embedded IndexedDB media, restore from backup, or reset to defaults.'));
+
+        const box = document.createElement('div');
+        box.className = 'space-y-6 bg-[#111111] border border-[#303030] p-6 sm:p-8';
+        box.innerHTML = `
+          <div>
+            <h2 class="text-sm font-bold uppercase text-white mb-2">1. EXPORT COMPLETE BACKUP (JSON + MEDIA)</h2>
+            <p class="text-xs text-[#A0A0A0] mb-4">Downloads a portable JSON archive containing all structured content and uploaded IndexedDB images.</p>
+            <button id="backup-export-btn" type="button" class="px-6 py-3 bg-white text-[#080808] text-xs font-bold uppercase tracking-widest hover:bg-[#BDE8D2]">DOWNLOAD JSON BACKUP</button>
+          </div>
+
+          <div class="pt-6 border-t border-[#303030]">
+            <h2 class="text-sm font-bold uppercase text-white mb-2">2. RESTORE FROM BACKUP FILE</h2>
+            <p class="text-xs text-[#A0A0A0] mb-4">Select a previously exported portfolio JSON file to restore content and embedded images.</p>
+            <input id="backup-import-file" type="file" accept=".json" class="text-xs text-[#A0A0A0]">
+          </div>
+
+          <div class="pt-6 border-t border-[#303030]">
+            <h2 class="text-sm font-bold uppercase text-[#FF315A] mb-2">3. FACTORY RESET TO DEMONSTRATION CONTENT</h2>
+            <p class="text-xs text-[#A0A0A0] mb-4">Restores all sections, styling, and entries back to the initial demonstration portfolio state.</p>
+            <button id="backup-reset-btn" type="button" class="px-6 py-3 bg-[#1B1B1B] border border-[#FF315A] text-[#FF315A] text-xs font-bold uppercase tracking-widest hover:bg-[#FF315A] hover:text-white">RESET TO DEFAULTS</button>
+          </div>
+        `;
+        container.appendChild(box);
+
+        document.getElementById('backup-export-btn').addEventListener('click', async () => {
+          try {
+            const mediaRecords = await MediaDB.getAllImages();
+            const payload = {
+              exportedAt: new Date().toISOString(),
+              version: '1.0',
+              data: portfolioData,
+              media: mediaRecords
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON exported successfully.', 'success');
+          } catch (err) {
+            showToast('Export failed: ' + err.message, 'error');
+          }
+        });
+
+        document.getElementById('backup-import-file').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const confirmed = await showConfirmDialog('Restore Backup', 'Overwrite current website content with this backup file?');
+          if (!confirmed) return;
+
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              const importedData = parsed.data || parsed;
+              portfolioData = deepMerge(structuredClone(DEFAULT_PORTFOLIO_DATA), importedData);
+
+              if (Array.isArray(parsed.media)) {
+                for (const m of parsed.media) {
+                  if (m.id && m.dataUrl) {
+                    await MediaDB.saveImage(m.id, m.dataUrl, m);
+                  }
+                }
+              }
+              savePortfolioData(false);
+              showToast('Portfolio restored from backup.', 'success');
+              renderAdminSection('dashboard');
+            } catch (err) {
+              showToast('Invalid JSON backup file.', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('backup-reset-btn').addEventListener('click', async () => {
+          const confirmed = await showConfirmDialog('Reset Website', 'Reset all portfolio content and settings to default demonstration values?');
+          if (confirmed) {
+            portfolioData = structuredClone(DEFAULT_PORTFOLIO_DATA);
+            savePortfolioData(false);
+            showToast('Website reset to default demonstration content.', 'success');
+            renderAdminSection('dashboard');
+          }
+        });
+      }
+
+      /* ======================================================================
+         10. CLIPBOARD, SCROLL OBSERVERS & EVENT LISTENERS
+         ====================================================================== */
+      function copyTextToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied to clipboard: ${text}`, 'success');
+        } catch (err) {
+          showToast('Unable to copy text.', 'error');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      let revealObserver = null;
+      function observeRevealElements() {
+        if (!('IntersectionObserver' in window)) {
+          document.querySelectorAll('.reveal-on-scroll').forEach(el => el.classList.add('is-visible'));
+          return;
+        }
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+        }
+        document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach(el => {
+          revealObserver.observe(el);
+        });
+      }
+
+      function setupNavigationScrollSpy() {
+        const navbar = document.getElementById('public-navbar');
+        const activeLabel = document.getElementById('nav-active-section');
+        const sections = [
+          { id: 'hero', label: 'INDEX — OVERVIEW' },
+          { id: 'about', label: '01 — PROFILE' },
+          { id: 'academic', label: '02 — ACADEMIC' },
+          { id: 'work', label: '03 — SELECTED WORKS' },
+          { id: 'skills', label: '04 — CAPABILITIES' },
+          { id: 'achievements', label: '05 — MILESTONES' },
+          { id: 'research', label: '06 — RESEARCH' },
+          { id: 'activities', label: '07 — BEYOND CLASSROOM' },
+          { id: 'contact', label: '08 — CONTACT' }
+        ];
+
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) {
+            navbar.classList.add('nav-scrolled');
+          } else {
+            navbar.classList.remove('nav-scrolled');
+          }
+
+          const scrollPos = window.scrollY + 220;
+          for (let i = sections.length - 1; i >= 0; i--) {
+            const secEl = document.getElementById(sections[i].id);
+            if (secEl && secEl.offsetTop <= scrollPos) {
+              activeLabel.textContent = sections[i].label;
+              break;
+            }
+          }
+        }, { passive: true });
+      }
+
+      /* ======================================================================
+         11. INITIALIZATION ON DOM READY
+         ====================================================================== */
+      document.addEventListener('DOMContentLoaded', async () => {
+        await MediaDB.init();
+        applyAppearanceVariables();
+        renderPublicPortfolio();
+        setupNavigationScrollSpy();
+        handleRouteChange();
+
+        window.addEventListener('hashchange', handleRouteChange);
+
+        // Mobile Navigation Drawer Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-menu-drawer');
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = !mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Copy Email Button
+        document.getElementById('copy-email-btn').addEventListener('click', () => {
+          copyTextToClipboard(portfolioData.contact.email);
+        });
+
+        // Project Detail Modal Close Events
+        document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+        document.getElementById('project-detail-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'project-detail-modal' || e.target.firstElementChild === e.target) {
+            closeProjectModal();
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeProjectModal();
+        });
+
+        // Admin Login Form
+        document.getElementById('toggle-password-btn').addEventListener('click', () => {
+          const pwInput = document.getElementById('admin-password');
+          const toggleBtn = document.getElementById('toggle-password-btn');
+          if (pwInput.type === 'password') {
+            pwInput.type = 'text';
+            toggleBtn.textContent = 'HIDE';
+          } else {
+            pwInput.type = 'password';
+            toggleBtn.textContent = 'SHOW';
+          }
+        });
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = document.getElementById('admin-username').value.trim();
+          const p = document.getElementById('admin-password').value;
+          const errEl = document.getElementById('admin-login-error');
+
+          if (u === ADMIN_CONFIG.username && p === ADMIN_CONFIG.passwordHashOrDemo) {
+            errEl.classList.add('hidden');
+            sessionStorage.setItem(ADMIN_CONFIG.sessionKey, 'true');
+            window.location.hash = '#admin/dashboard';
+            showToast('Authenticated into Portfolio CMS.', 'success');
+          } else {
+            errEl.classList.remove('hidden');
+          }
+        });
+
+        // Admin Sidebar Navigation
+        document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const route = btn.getAttribute('data-admin-route');
+            window.location.hash = `#admin/${route}`;
+            if (window.innerWidth < 1024) {
+              document.getElementById('admin-sidebar').classList.add('hidden');
+            }
+          });
+        });
+
+        // Admin Mobile Sidebar Toggle
+        document.getElementById('admin-mobile-sidebar-btn').addEventListener('click', () => {
+          document.getElementById('admin-sidebar').classList.toggle('hidden');
+        });
+
+        // Admin Logout
+        document.getElementById('admin-logout-btn').addEventListener('click', () => {
+          sessionStorage.removeItem(ADMIN_CONFIG.sessionKey);
+          window.location.hash = '#admin';
+          showToast('Logged out of administrator session.', 'info');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
